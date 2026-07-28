@@ -587,6 +587,12 @@ h1 {
   grid-template-columns: repeat(3, 1fr);
 }
 
+@media (min-width: 1021px) {
+  .service-grid > .service-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
 .service-card {
   display: flex;
   min-height: 100%;
