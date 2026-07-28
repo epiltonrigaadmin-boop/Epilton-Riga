@@ -207,22 +207,17 @@ function buildServices(rows: CsvRow[], fallback: SiteContent["services"], global
   const activeRows = rows.filter(isActive).sort(byOrder);
   if (!activeRows.length) return fallback;
 
-  const rowsById = new Map(activeRows.map((row) => [row.id, row]));
-  const sheetIdsByCardId: Record<string, string[]> = {
-    laser: ["laser"],
-    massage: ["massage"],
-    vela_body: ["vela_body", "intro"],
-    waxing: ["waxing"],
-    vela_face: ["vela_face", "vela"],
-    sets: ["sets"],
+  const fallbackById = new Map(fallback.map((item) => ["id" in item ? item.id : "", item]));
+  const fallbackAliases: Record<string, string> = {
+    intro: "vela_body",
+    vela: "vela_face",
   };
 
-  return fallback.map((fallbackItem) => {
-    const cardId = "id" in fallbackItem ? fallbackItem.id : "";
-    const row = sheetIdsByCardId[cardId]?.map((id) => rowsById.get(id)).find(Boolean);
+  return activeRows.map((row, index) => {
+    const fallbackItem = fallbackById.get(row.id) || fallbackById.get(fallbackAliases[row.id]) || fallback[index] || fallback[0];
 
     return {
-      id: cardId,
+      id: text(row.id, fallbackItem.id),
       icon: fallbackItem.icon,
       image_url: text(row?.image_url, fallbackItem.image_url),
       booking_url: text(row?.booking_url, globalBookingUrl),

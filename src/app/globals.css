@@ -1383,12 +1383,12 @@ h1 {
     aspect-ratio: 16 / 10;
   }
 
-  .service-card-5 .service-image {
+  .service-card-vela_face .service-image {
     height: 220px;
     aspect-ratio: auto;
   }
 
-  .service-card-5 .service-image img {
+  .service-card-vela_face .service-image img {
     object-position: 50% 36%;
   }
 }

@@ -512,7 +512,7 @@ export default function Home() {
             {content.services.map((service, index) => {
               const item = localized(service, lang) as { title: string; description: string; price: string };
               return (
-                <article className={`service-card service-card-${index + 1}`} key={item.title}>
+                <article className={`service-card service-card-${index + 1} service-card-${service.id}`} key={item.title}>
                   <div className="service-image">
                     <ImageBlock src={service.image_url} alt={item.title} />
                   </div>

@@ -135,6 +135,24 @@ export const fallbackContent = {
       },
     },
     {
+      id: "alvi_prague",
+      icon: "waves",
+      image_url:
+        "/images/services/alvi-prague.webp",
+      ru: {
+        title: "Аппаратный массаж Alvi Prague 3 в 1",
+        description:
+          "Комплексная аппаратная процедура, сочетающая кавитацию, RF-лифтинг и вакуумный массаж для коррекции контуров тела, повышения тонуса кожи и уменьшения проявлений целлюлита.",
+        price: "от 25 €",
+      },
+      lv: {
+        title: "Alvi Prague aparātmasāža 3 vienā",
+        description:
+          "Kompleksa aparātprocedūra, kas apvieno kavitāciju, RF liftingu un vakuuma masāžu.",
+        price: "no 25 €",
+      },
+    },
+    {
       id: "vela_body",
       icon: "waves",
       image_url:
