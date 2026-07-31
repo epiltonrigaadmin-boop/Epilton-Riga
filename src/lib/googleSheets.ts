@@ -237,7 +237,6 @@ function buildServices(rows: CsvRow[], fallback: SiteContent["services"], global
 
 function buildPriceList(rows: CsvRow[], fallback: SiteContent["priceCategories"], globalBookingUrl: string) {
   const activeRows = rows.filter(isActive).sort(byOrder);
-  if (!activeRows.length) return combineSetCategories(fallback);
 
   const categories = new Map<
     string,
@@ -280,21 +279,57 @@ function buildPriceList(rows: CsvRow[], fallback: SiteContent["priceCategories"]
     `${category.ru.trim().toLowerCase()}|${category.lv.trim().toLowerCase()}`;
   const itemKey = (item: SiteContent["priceCategories"][number]["items"][number]) =>
     `${item[0].trim().toLowerCase()}|${item[1].trim().toLowerCase()}`;
+  const rowCategoryKey = (row: CsvRow) =>
+    `${(row.category_ru || "").trim().toLowerCase()}|${(row.category_lv || "").trim().toLowerCase()}`;
+  const rowItemKey = (row: CsvRow) =>
+    `${(row.title_ru || "").trim().toLowerCase()}|${(row.title_lv || row.title_ru || "").trim().toLowerCase()}`;
+
+  const disabledRows = rows.filter((row) => !isActive(row));
+  const disabledItemKeys = new Set(disabledRows.map(rowItemKey));
+  const disabledCategoryKeys = new Set(disabledRows.map(rowCategoryKey));
+  const activeCategoryKeys = new Set(activeRows.map(rowCategoryKey));
+  const hasDisabledWaxing = disabledRows.some((row) => (row.category_id || "").trim().toLowerCase().startsWith("wax"));
+  const hasActiveWaxing = activeRows.some((row) => (row.category_id || "").trim().toLowerCase().startsWith("wax"));
+  const isWaxingCategory = (category: SiteContent["priceCategories"][number]) => {
+    const key = categoryKey(category);
+    return key.includes("вакс") || key.includes("vaks");
+  };
+
+  if (!activeRows.length) {
+    const visibleFallback = fallback
+      .filter((category) => !(disabledCategoryKeys.has(categoryKey(category)) && !activeCategoryKeys.has(categoryKey(category))))
+      .filter((category) => !(hasDisabledWaxing && !hasActiveWaxing && isWaxingCategory(category)))
+      .map((category) => ({
+        ...category,
+        items: category.items.filter((item) => !disabledItemKeys.has(itemKey(item))),
+      }))
+      .filter((category) => category.items.length);
+
+    return combineSetCategories(visibleFallback as SiteContent["priceCategories"]);
+  }
+
   const sheetByKey = new Map(sheetCategories.map((category) => [categoryKey(category), category]));
-  const mergedCategories = fallback.map((fallbackCategory) => {
+  const visibleFallback = fallback.filter((fallbackCategory) => {
+    const key = categoryKey(fallbackCategory);
+    if (disabledCategoryKeys.has(key) && !activeCategoryKeys.has(key)) return false;
+    if (hasDisabledWaxing && !hasActiveWaxing && isWaxingCategory(fallbackCategory)) return false;
+    return true;
+  });
+
+  const mergedCategories = visibleFallback.map((fallbackCategory) => {
     const sheetCategory = sheetByKey.get(categoryKey(fallbackCategory));
     if (!sheetCategory) return fallbackCategory;
 
     const sheetItemKeys = new Set(sheetCategory.items.map(itemKey));
     fallbackCategory.items.forEach((fallbackItem) => {
-      if (!sheetItemKeys.has(itemKey(fallbackItem))) {
+      if (!sheetItemKeys.has(itemKey(fallbackItem)) && !disabledItemKeys.has(itemKey(fallbackItem))) {
         sheetCategory.items.push(fallbackItem);
       }
     });
 
     return sheetCategory;
   });
-  const fallbackKeys = new Set(fallback.map(categoryKey));
+  const fallbackKeys = new Set(visibleFallback.map(categoryKey));
 
   sheetCategories.forEach((category) => {
     if (!fallbackKeys.has(categoryKey(category))) {
