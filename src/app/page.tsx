@@ -43,6 +43,31 @@ function localized<T extends Record<Lang, unknown>>(item: T, lang: Lang) {
   return item[lang] as T[Lang];
 }
 
+const normalizeSearchText = (value: string) => value.trim().toLowerCase();
+
+function priceCategoryMatchesService(serviceId: string, category: SiteContent["priceCategories"][number]) {
+  const title = normalizeSearchText(`${category.ru} ${category.lv}`);
+
+  switch (serviceId) {
+    case "laser":
+      return title.includes("лазер") || title.includes("lāzer");
+    case "alvi_prague":
+      return title.includes("alvi") || title.includes("prague");
+    case "vela_body":
+      return title.includes("vela") && !title.includes("лиц") && !title.includes("sej") && !title.includes("face");
+    case "massage":
+      return (title.includes("массаж") || title.includes("masāž")) && !title.includes("vela") && !title.includes("alvi");
+    case "waxing":
+      return title.includes("вакс") || title.includes("vaks");
+    case "vela_face":
+      return title.includes("vela") && (title.includes("лиц") || title.includes("sej") || title.includes("face"));
+    case "sets":
+      return title.includes("комплект") || title.includes("komplekt") || title.includes("izdev");
+    default:
+      return false;
+  }
+}
+
 function ImageBlock({
   src,
   alt,
@@ -214,6 +239,17 @@ export default function Home() {
       top: Math.max(0, top),
       behavior: "smooth",
     });
+  };
+
+  const handleServicePriceClick = (event: MouseEvent<HTMLAnchorElement>, serviceId: string) => {
+    const priceIndex = content.priceCategories.findIndex((category) => priceCategoryMatchesService(serviceId, category));
+
+    if (priceIndex >= 0) {
+      setActivePrice(priceIndex);
+      setPriceMenuOpen(false);
+    }
+
+    handleAnchorClick(event, "#prices");
   };
 
   useEffect(() => {
@@ -521,7 +557,7 @@ export default function Home() {
                     <p>{item.description}</p>
                     <div className="card-foot">
                       <strong>{item.price}</strong>
-                      <a href="#prices" onClick={(event) => handleAnchorClick(event, "#prices")}>
+                      <a href="#prices" onClick={(event) => handleServicePriceClick(event, service.id)}>
                         {labels.book}
                       </a>
                     </div>
