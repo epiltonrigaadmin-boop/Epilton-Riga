@@ -741,6 +741,14 @@ h1 {
   grid-template-columns: repeat(2, 1fr);
 }
 
+@media (min-width: 971px) {
+  .specialist-grid > .specialist-card:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    width: calc((100% - 22px) / 2);
+    justify-self: center;
+  }
+}
+
 .specialist-card {
   display: grid;
   grid-template-columns: 220px 1fr;
