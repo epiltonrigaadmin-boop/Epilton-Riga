@@ -131,7 +131,12 @@ input {
   overflow: hidden;
 }
 
-.lang-switch button {
+.lang-switch button,
+.lang-switch a {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
   height: 29px;
   min-width: 0;
   padding: 0;
@@ -142,7 +147,8 @@ input {
   cursor: pointer;
 }
 
-.lang-switch button.active {
+.lang-switch button.active,
+.lang-switch a.active {
   background: var(--rose);
   color: #fff;
   box-shadow: 0 7px 16px rgba(207, 159, 178, 0.24);

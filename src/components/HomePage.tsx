@@ -27,7 +27,7 @@ const initialContent = {
 } as SiteContent;
 const benefitIcons = [IconUserCheck, IconHomeHeart, IconSparkles, IconCalendarCheck];
 const heroBrandImage = "/images/hero/hero-brand.png";
-const siteUrl = "https://epilton-riga.vercel.app";
+const siteUrl = "https://epiltonriga.lv";
 const businessGeo = {
   latitude: 56.9623226,
   longitude: 24.0340146,
@@ -126,6 +126,7 @@ function absoluteUrl(path: string) {
 
 function buildLocalBusinessJsonLd(content: SiteContent, lang: Lang) {
   const seo = content.seo[lang];
+  const pageUrl = lang === "lv" ? `${siteUrl}/lv` : `${siteUrl}/`;
   const openingHours = content.contacts.openingHours
     .split(";")
     .map((item) => item.trim())
@@ -148,7 +149,7 @@ function buildLocalBusinessJsonLd(content: SiteContent, lang: Lang) {
         priceCurrency: "EUR",
         description: item.price,
       },
-      url: `${siteUrl}/#services`,
+      url: `${pageUrl}#services`,
     };
   });
 
@@ -157,7 +158,8 @@ function buildLocalBusinessJsonLd(content: SiteContent, lang: Lang) {
     "@type": ["BeautySalon", "LocalBusiness"],
     "@id": `${siteUrl}/#localbusiness`,
     name: content.brand,
-    url: siteUrl,
+    url: pageUrl,
+    inLanguage: lang,
     image: absoluteUrl(heroBrandImage),
     logo: absoluteUrl(content.logo.image_url),
     description: seo.description,
@@ -186,13 +188,12 @@ function buildLocalBusinessJsonLd(content: SiteContent, lang: Lang) {
   };
 }
 
-export default function Home() {
-  const [lang, setLang] = useState<Lang>("ru");
+export default function HomePage({ lang, initialContent: serverContent }: { lang: Lang; initialContent?: SiteContent }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activePrice, setActivePrice] = useState(0);
   const [priceMenuOpen, setPriceMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
-  const [content, setContent] = useState<SiteContent>(initialContent);
+  const [content, setContent] = useState<SiteContent>(serverContent ?? initialContent);
   const [aboutRevealed, setAboutRevealed] = useState(false);
   const [introMounted, setIntroMounted] = useState(false);
   const [introVisible, setIntroVisible] = useState(false);
@@ -428,14 +429,23 @@ export default function Home() {
         <div className="header-actions">
           <div className="lang-switch" aria-label="Language">
             {(["ru", "lv"] as Lang[]).map((code) => (
-              <button
+              <a
                 key={code}
                 className={lang === code ? "active" : ""}
-                onClick={() => setLang(code)}
-                type="button"
+                href={code === "lv" ? "/lv" : "/"}
+                hrefLang={code}
+                lang={code}
+                aria-current={lang === code ? "page" : undefined}
+                onClick={(event) => {
+                  if (lang === code) {
+                    event.preventDefault();
+                    return;
+                  }
+                  event.currentTarget.href = (code === "lv" ? "/lv" : "/") + window.location.hash;
+                }}
               >
                 {code.toUpperCase()}
-              </button>
+              </a>
             ))}
           </div>
           <a className="button small" href="#prices" onClick={(event) => handleAnchorClick(event, "#prices")}>

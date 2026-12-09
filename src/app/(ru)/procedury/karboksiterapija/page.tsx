@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle } from "lucide-react";
-import { BeforeAfter, RevealObserver } from "../ProcedureFx";
-import { BookBtn, LandingFooter, LandingHeader, links } from "../LandingParts";
-import "../landing.css";
+import { BeforeAfter, RevealObserver } from "@/components/procedures/ProcedureFx";
+import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import "@/components/procedures/landing.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/procedury/karboksiterapija" },
+export const metadata: Metadata = pageMetadata({
+  lang: "ru",
+  path: "procedury/karboksiterapija",
   title: "Карбокситерапия — свежесть и сияние кожи | EPIL_TON Riga",
   description:
     "Неинвазивная карбокситерапия для лица, шеи и декольте в Риге. Процедура проводится без инъекций. Kurzemes prospekts 15b.",
-};
+  image: "/procedury/karboksiterapija/device.jpg",
+});
 
 const IMG = "/procedury/karboksiterapija";
 const HERO_IMG = `${IMG}/device.jpg`;
@@ -64,6 +67,8 @@ export default function KarboksiterapijaPage() {
       <RevealObserver />
 
       <LandingHeader
+        lang="ru"
+        slug="karboksiterapija"
         nav={[
           ["chto-eto", "О процедуре"],
           ["komu", "Кому подходит"],
@@ -291,7 +296,7 @@ export default function KarboksiterapijaPage() {
         </div>
       </section>
 
-      <LandingFooter />
+      <LandingFooter lang="ru" />
     </main>
   );
 }

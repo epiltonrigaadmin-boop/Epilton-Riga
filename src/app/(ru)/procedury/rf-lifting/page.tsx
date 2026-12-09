@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
-import { RevealObserver } from "../ProcedureFx";
-import { BookBtn, LandingFooter, LandingHeader, links } from "../LandingParts";
-import "../landing.css";
-import "./rf.css";
+import { RevealObserver } from "@/components/procedures/ProcedureFx";
+import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import "@/components/procedures/landing.css";
+import "@/components/procedures/rf.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/procedury/rf-lifting" },
+export const metadata: Metadata = pageMetadata({
+  lang: "ru",
+  path: "procedury/rf-lifting",
   title: "RF-лифтинг лица, шеи и декольте | EPIL_TON Rīga",
   description:
     "RF-лифтинг лица, шеи и декольте в EPIL_TON Rīga: аппаратная процедура на Alvi Prague PX-7000 для работы с упругостью и качеством кожи. Kurzemes prospekts 15b.",
-};
+  image: "/images/services/alvi-prague.webp",
+});
 
 const HERO_IMG = "/images/services/vela-face-treatment.jpeg";
 const DEVICE_IMG = "/images/services/alvi-prague.webp";
@@ -57,6 +60,8 @@ export default function RfLiftingPage() {
     <main className="v2 rf">
       <RevealObserver />
       <LandingHeader
+        lang="ru"
+        slug="rf-lifting"
         nav={[
           ["kozha", "Почему кожа теряет упругость"],
           ["etapy", "Как проходит"],
@@ -386,7 +391,7 @@ export default function RfLiftingPage() {
         </div>
       </section>
 
-      <LandingFooter />
+      <LandingFooter lang="ru" />
     </main>
   );
 }

@@ -14,4 +14,5 @@ export const procedures: ProcedureLink[] = [
   { slug: "rf-lifting", ru: "RF-лифтинг лица, шеи и декольте", lv: "RF liftings sejai, kaklam un dekoltē" },
 ];
 
-export const procedureHref = (slug: string) => `/procedury/${slug}`;
+export const procedureHref = (slug: string, lang: "ru" | "lv" = "ru") =>
+  lang === "lv" ? `/lv/procedury/${slug}` : `/procedury/${slug}`;

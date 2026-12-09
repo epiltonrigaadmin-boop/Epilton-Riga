@@ -56,7 +56,7 @@ export function ProceduresMenu({ lang = "ru", tone = "light" }: { lang?: Lang; t
         <ul>
           {procedures.map((item) => (
             <li key={item.slug}>
-              <a href={procedureHref(item.slug)} onClick={() => setOpen(false)}>
+              <a href={procedureHref(item.slug, lang)} onClick={() => setOpen(false)}>
                 {item[lang]}
               </a>
             </li>
@@ -78,7 +78,7 @@ export function ProceduresMobileList({ lang = "ru", onNavigate }: { lang?: Lang;
       </button>
       <div className="proc-mobile-list">
         {procedures.map((item) => (
-          <a key={item.slug} href={procedureHref(item.slug)} onClick={onNavigate}>
+          <a key={item.slug} href={procedureHref(item.slug, lang)} onClick={onNavigate}>
             {item[lang]}
           </a>
         ))}

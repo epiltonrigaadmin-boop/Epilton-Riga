@@ -27,7 +27,15 @@ export function RevealObserver() {
   return null;
 }
 
-export function BeforeAfter({ before, after }: { before?: string; after?: string }) {
+export function BeforeAfter({
+  before,
+  after,
+  labels = ["До", "После"],
+}: {
+  before?: string;
+  after?: string;
+  labels?: [string, string];
+}) {
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);
 
@@ -51,13 +59,13 @@ export function BeforeAfter({ before, after }: { before?: string; after?: string
       }}
     >
       <div className="cx-ba-layer cx-ba-after">
-        {after ? <img src={after} alt="После процедуры" /> : <span>Фото «после»</span>}
+        {after ? <img src={after} alt={labels[1]} /> : <span>Фото «после»</span>}
       </div>
       <div className="cx-ba-layer cx-ba-before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        {before ? <img src={before} alt="До процедуры" /> : <span>Фото «до»</span>}
+        {before ? <img src={before} alt={labels[0]} /> : <span>Фото «до»</span>}
       </div>
-      <em className="cx-ba-tag left">До</em>
-      <em className="cx-ba-tag right">После</em>
+      <em className="cx-ba-tag left">{labels[0]}</em>
+      <em className="cx-ba-tag right">{labels[1]}</em>
       <div className="cx-ba-handle" style={{ left: `${pos}%` }} aria-hidden="true">
         <span>‹ ›</span>
       </div>
@@ -68,7 +76,7 @@ export function BeforeAfter({ before, after }: { before?: string; after?: string
         max={96}
         value={pos}
         onChange={(e) => setPos(Number(e.target.value))}
-        aria-label="Сравнить до и после"
+        aria-label={`${labels[0]} / ${labels[1]}`}
       />
     </div>
   );

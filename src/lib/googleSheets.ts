@@ -73,9 +73,10 @@ function parseCsv(csv: string): CsvRow[] {
 }
 
 async function fetchSheet(sheet: (typeof SHEETS)[number]) {
-  const response = await fetch(csvEndpoint(sheet), {
-    cache: "no-store",
-  });
+  const response = await fetch(
+    csvEndpoint(sheet),
+    typeof window === "undefined" ? { next: { revalidate: 300 } } : { cache: "no-store" },
+  );
 
   if (!response.ok) {
     throw new Error(`Google Sheets request failed for ${sheet}`);
