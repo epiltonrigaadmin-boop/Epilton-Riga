@@ -69,14 +69,25 @@ function priceCategoryMatchesService(serviceId: string, category: SiteContent["p
   }
 }
 
+const imageWidths = [384, 640, 828, 1080];
+
+const optimizedImage = (src: string, width: number) =>
+  `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
+
+const canOptimize = (src: string) => src.startsWith("/") && /\.(png|jpe?g|webp)$/i.test(src);
+
 function ImageBlock({
   src,
   alt,
   className = "",
+  priority = false,
+  sizes = "(max-width: 760px) 92vw, 420px",
 }: {
   src?: string;
   alt: string;
   className?: string;
+  priority?: boolean;
+  sizes?: string;
 }) {
   if (!src) {
     return (
@@ -86,13 +97,21 @@ function ImageBlock({
     );
   }
 
+  const optimized = canOptimize(src);
+
   return (
     <>
       <img
         className={className}
-        src={src}
+        src={optimized ? optimizedImage(src, 828) : src}
+        srcSet={optimized ? imageWidths.map((w) => `${optimizedImage(src, w)} ${w}w`).join(", ") : undefined}
+        sizes={optimized ? sizes : undefined}
+        width={800}
+        height={1000}
         alt={alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding={priority ? "sync" : "async"}
         onError={(event) => {
           event.currentTarget.style.display = "none";
           event.currentTarget.nextElementSibling?.classList.add("is-visible");
@@ -504,7 +523,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
             </div>
           </div>
           <div className="hero-media">
-            <ImageBlock src={heroBrandImage} alt={content.brand} />
+            <ImageBlock src={heroBrandImage} alt={content.brand} priority sizes="(max-width: 760px) 92vw, 560px" />
           </div>
         </div>
       </section>

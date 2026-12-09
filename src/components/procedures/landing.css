@@ -1935,3 +1935,48 @@
   height: 100%;
   object-fit: cover;
 }
+
+.v2-hero2-grid > *,
+.v2-wrap > * {
+  min-width: 0;
+}
+
+@media (max-width: 340px) {
+  .v2 .v2-wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .v2 .v2-top-actions {
+    gap: 4px;
+  }
+
+  .v2 .v2-lang a {
+    padding: 8px 6px;
+  }
+
+  .v2 .v2-top-actions .proc-menu-trigger {
+    font-size: 12px;
+  }
+
+  .v2 .v2-proof dt {
+    font-size: 19px;
+  }
+}
+
+.v2 .v2-proof {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 360px) {
+  .v2 .v2-proof div + div {
+    padding-left: 9px;
+  }
+
+  .v2 .v2-proof dd {
+    padding-right: 6px;
+    font-size: 12px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
