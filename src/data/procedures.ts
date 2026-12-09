@@ -1,0 +1,17 @@
+export type ProcedureLink = {
+  slug: string;
+  ru: string;
+  lv: string;
+};
+
+export const procedureMenuLabel = {
+  ru: "Процедуры",
+  lv: "Procedūras",
+};
+
+export const procedures: ProcedureLink[] = [
+  { slug: "karboksiterapija", ru: "Карбокситерапия", lv: "Karboksiterapija" },
+  { slug: "rf-lifting", ru: "RF-лифтинг лица, шеи и декольте", lv: "RF liftings sejai, kaklam un dekoltē" },
+];
+
+export const procedureHref = (slug: string) => `/procedury/${slug}`;

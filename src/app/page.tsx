@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { IconCalendarCheck, IconHomeHeart, IconSparkles, IconUserCheck } from "@tabler/icons-react";
 import {
   ChevronDown,
@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
+import { ProceduresMenu, ProceduresMobileList } from "@/components/ProceduresMenu";
 import { combineSetCategories, loadGoogleSheetsContent, type SiteContent } from "@/lib/googleSheets";
 import type { CSSProperties, MouseEvent } from "react";
 
@@ -414,10 +415,13 @@ export default function Home() {
         </a>
 
         <nav className="desktop-nav" aria-label="Main">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={(event) => handleAnchorClick(event, item.href)}>
-              {item.label}
-            </a>
+          {nav.map((item, index) => (
+            <Fragment key={item.href}>
+              <a href={item.href} onClick={(event) => handleAnchorClick(event, item.href)}>
+                {item.label}
+              </a>
+              {index === 2 ? <ProceduresMenu lang={lang} /> : null}
+            </Fragment>
           ))}
         </nav>
 
@@ -449,10 +453,13 @@ export default function Home() {
               <X size={22} />
             </button>
           </div>
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={(event) => handleAnchorClick(event, item.href)}>
-              {item.label}
-            </a>
+          {nav.map((item, index) => (
+            <Fragment key={item.href}>
+              <a href={item.href} onClick={(event) => handleAnchorClick(event, item.href)}>
+                {item.label}
+              </a>
+              {index === 2 ? <ProceduresMobileList lang={lang} onNavigate={closeMenu} /> : null}
+            </Fragment>
           ))}
         </div>
       </header>

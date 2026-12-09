@@ -1422,3 +1422,145 @@ h1 {
     transition: none;
   }
 }
+
+.proc-menu {
+  position: relative;
+}
+
+.proc-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.proc-menu-trigger svg {
+  transition: transform 180ms ease;
+}
+
+.proc-menu.is-open .proc-menu-trigger svg {
+  transform: rotate(180deg);
+}
+
+.proc-menu-light .proc-menu-trigger:hover,
+.proc-menu-light.is-open .proc-menu-trigger {
+  color: var(--rose-dark);
+}
+
+.proc-menu-dark .proc-menu-trigger {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.proc-menu-dark .proc-menu-trigger:hover,
+.proc-menu-dark.is-open .proc-menu-trigger {
+  color: #fff;
+}
+
+.proc-menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 40;
+  min-width: 290px;
+  padding-top: 12px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+
+.proc-menu.is-open .proc-menu-panel {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.proc-menu-panel ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.proc-menu-panel a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.proc-menu-panel a:hover,
+.proc-menu-panel a:focus-visible {
+  background: var(--blush);
+  color: var(--rose-dark);
+}
+
+.proc-menu-dark .proc-menu-panel {
+  left: auto;
+  right: 0;
+  transform: translateY(6px);
+}
+
+.proc-menu-dark.is-open .proc-menu-panel {
+  transform: translateY(0);
+}
+
+.proc-mobile button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.proc-mobile button svg {
+  transition: transform 180ms ease;
+}
+
+.proc-mobile.is-open button svg {
+  transform: rotate(180deg);
+}
+
+.proc-mobile-list {
+  display: none;
+  padding: 6px 0 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.proc-mobile.is-open .proc-mobile-list {
+  display: grid;
+}
+
+.mobile-menu .proc-mobile-list a {
+  padding: 10px 4px;
+  border-bottom: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
