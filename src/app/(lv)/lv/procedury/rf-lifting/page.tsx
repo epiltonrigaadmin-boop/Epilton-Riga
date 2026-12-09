@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   title: "RF liftings sejai, kaklam un dekoltē | EPIL_TON Rīga",
   description:
     "RF liftings sejai, kaklam un dekoltē EPIL_TON Rīga: aparātprocedūra ar Alvi Prague PX-7000 ādas elastības un kvalitātes uzlabošanai. Kurzemes prospekts 15b.",
-  image: "/images/services/alvi-prague.webp",
+  image: "/images/og/rf-lifting.jpg",
 });
 
 const HERO_IMG = "/images/services/vela-face-treatment.jpeg";

@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Карбокситерапия — свежесть и сияние кожи | EPIL_TON Riga",
   description:
     "Неинвазивная карбокситерапия для лица, шеи и декольте в Риге. Процедура проводится без инъекций. Kurzemes prospekts 15b.",
-  image: "/procedury/karboksiterapija/device.jpg",
+  image: "/images/og/karboksiterapija.jpg",
 });
 
 const IMG = "/procedury/karboksiterapija";

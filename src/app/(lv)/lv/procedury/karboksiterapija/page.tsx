@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Karboksiterapija — ādas svaigums un mirdzums | EPIL_TON Riga",
   description:
     "Neinvazīva karboksiterapija sejai, kaklam un dekoltē Rīgā. Procedūra tiek veikta bez injekcijām. Kurzemes prospekts 15b.",
-  image: "/procedury/karboksiterapija/device.jpg",
+  image: "/images/og/karboksiterapija.jpg",
 });
 
 const IMG = "/procedury/karboksiterapija";

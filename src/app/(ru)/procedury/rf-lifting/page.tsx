@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   title: "RF-лифтинг лица, шеи и декольте | EPIL_TON Rīga",
   description:
     "RF-лифтинг лица, шеи и декольте в EPIL_TON Rīga: аппаратная процедура на Alvi Prague PX-7000 для работы с упругостью и качеством кожи. Kurzemes prospekts 15b.",
-  image: "/images/services/alvi-prague.webp",
+  image: "/images/og/rf-lifting.jpg",
 });
 
 const HERO_IMG = "/images/services/vela-face-treatment.jpeg";

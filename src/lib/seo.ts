@@ -54,7 +54,7 @@ export function pageMetadata({
       locale: ogLocale[lang],
       alternateLocale: [ogLocale[lang === "ru" ? "lv" : "ru"]],
       type: "website",
-      images: [{ url: image, alt: "EPIL_TON Riga" }],
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
