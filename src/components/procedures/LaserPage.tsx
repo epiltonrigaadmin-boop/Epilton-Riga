@@ -11,11 +11,32 @@ const IMG = `/procedury/${LASER_SLUG}`;
 export const laserMedia: {
   hero: string;
   process?: string;
+  processVideo?: string;
+  stepsVideo?: string;
   beforeAfter: [string, string][];
 } = {
-  hero: "/images/services/laser.webp",
-  beforeAfter: [],
+  hero: `${IMG}/hero.jpg`,
+  processVideo: "process",
+  stepsVideo: "device",
+  beforeAfter: [["before.jpg", "after.jpg"]],
 };
+
+function LoopVideo({ name, label, className }: { name: string; label: string; className?: string }) {
+  return (
+    <figure className={className ? `v2-video ${className}` : "v2-video"} data-reveal>
+      <video
+        src={`${IMG}/${name}.mp4`}
+        poster={`${IMG}/${name}-poster.jpg`}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={label}
+      />
+    </figure>
+  );
+}
 
 export type LaserCopy = {
   nav: [string, string][];
@@ -117,8 +138,10 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
       </section>
 
       <section className="v2-sec v2-soft" id="chto-eto">
-        <div className={laserMedia.process ? "v2-wrap rf-device" : "v2-wrap rf-split"}>
-          {laserMedia.process ? (
+        <div className={laserMedia.process || laserMedia.processVideo ? "v2-wrap rf-device" : "v2-wrap rf-split"}>
+          {laserMedia.processVideo ? (
+            <LoopVideo name={laserMedia.processVideo} label={t.processAlt} />
+          ) : laserMedia.process ? (
             <figure className="rf-device-photo" data-reveal>
               <img src={laserMedia.process} alt={t.processAlt} loading="lazy" />
             </figure>
@@ -129,7 +152,7 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             </div>
           )}
           <div data-reveal>
-            {laserMedia.process ? (
+            {laserMedia.process || laserMedia.processVideo ? (
               <>
                 <p className="v2-label">{t.whatLabel}</p>
                 <h2>{t.whatTitle}</h2>
@@ -191,6 +214,9 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             <p className="v2-label">{t.stepsLabel}</p>
             <h2>{t.stepsTitle}</h2>
             <BookBtn variant="outline">{t.book}</BookBtn>
+            {laserMedia.stepsVideo ? (
+              <LoopVideo name={laserMedia.stepsVideo} label={t.processAlt} className="lz-steps-video" />
+            ) : null}
           </div>
           <ol className="v2-steps v2-steps-v">
             {t.steps.map(([title, text], i) => (

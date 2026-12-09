@@ -1796,3 +1796,19 @@
 .am-duration svg {
   flex: none;
 }
+
+.lz-steps-video {
+  justify-self: start;
+  max-width: 260px;
+  margin-top: 28px;
+}
+
+.lz-steps-video video {
+  aspect-ratio: 9 / 13;
+}
+
+@media (max-width: 1020px) {
+  .lz-steps-video {
+    display: none;
+  }
+}
