@@ -322,3 +322,28 @@
     max-width: none;
   }
 }
+
+.rf-limits p:only-of-type {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 560px) {
+  .rf-statement {
+    font-size: 19px;
+    line-height: 1.55;
+  }
+
+  .rf-limits {
+    padding: 24px 20px;
+  }
+
+  .rf-limits p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .rf-steps-head .v2-btn {
+    display: none;
+  }
+}

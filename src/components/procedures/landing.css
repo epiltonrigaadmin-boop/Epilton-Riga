@@ -1812,3 +1812,117 @@
     display: none;
   }
 }
+
+@media (max-width: 560px) {
+  .v2 .v2-sec {
+    padding: 56px 0;
+  }
+
+  .v2 h2 {
+    font-size: 25px;
+    line-height: 1.18;
+  }
+
+  .v2 .v2-head {
+    margin-bottom: 28px;
+  }
+
+  .v2 .v2-muted,
+  .v2 .am-tech-body p,
+  .v2 .am-know p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .v2 .v2-callout {
+    padding: 12px 16px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .v2 .v2-hero-lead {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .v2 .v2-hero-lead.v2-hero-lead-2 {
+    font-size: 14.5px;
+  }
+
+  .v2 .v2-hero2-media img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .v2 .v2-video video {
+    aspect-ratio: 1 / 1;
+  }
+
+  .v2 .am-tech li {
+    padding: 24px 0;
+    gap: 12px;
+  }
+
+  .v2 .am-details summary {
+    padding: 16px 18px;
+  }
+
+  .v2 .am-details ul {
+    padding: 0 18px 18px;
+  }
+
+  .v2 .am-options div {
+    padding: 12px 14px;
+  }
+
+  .v2 .v2-lang a {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .v2 .v2-final {
+    padding: 52px 0;
+  }
+
+  .v2 .v2-final-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .v2 .v2-final h2 {
+    font-size: 24px;
+  }
+
+  .v2 .v2-final .v2-btn {
+    justify-content: space-between;
+  }
+
+  .v2 .v2-foot {
+    padding: 14px 0 92px;
+  }
+
+  .v2 .v2-foot a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .v2 .v2-top-actions {
+    gap: 6px;
+  }
+
+  .v2 .v2-lang a {
+    padding: 8px 7px;
+  }
+
+  .v2 .v2-top-actions .proc-menu-trigger {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 350px) {
+  .v2 .v2-logo span {
+    display: none;
+  }
+}
