@@ -10,6 +10,7 @@ export const procedureMenuLabel = {
 };
 
 export const procedures: ProcedureLink[] = [
+  { slug: "lazerepilacija", ru: "Лазерная эпиляция", lv: "Lāzerepilācija" },
   { slug: "karboksiterapija", ru: "Карбокситерапия", lv: "Karboksiterapija" },
   { slug: "rf-lifting", ru: "RF-лифтинг лица, шеи и декольте", lv: "RF liftings sejai, kaklam un dekoltē" },
 ];

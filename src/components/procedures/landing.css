@@ -1535,3 +1535,54 @@
   background: rgba(255, 255, 255, 0.16);
   color: #fff;
 }
+
+.lz-care {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.lz-care article {
+  padding: 30px 32px;
+  border: 1px solid #efe1e5;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.lz-care h3 {
+  margin: 0 0 18px;
+  font-size: 19px;
+}
+
+.lz-care ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lz-care li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 12px;
+  align-items: start;
+  color: #5e5155;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.lz-care li svg {
+  margin-top: 4px;
+  color: var(--rose-2, #b9788f);
+}
+
+@media (max-width: 760px) {
+  .lz-care {
+    grid-template-columns: 1fr;
+  }
+
+  .lz-care article {
+    padding: 24px 22px;
+  }
+}
