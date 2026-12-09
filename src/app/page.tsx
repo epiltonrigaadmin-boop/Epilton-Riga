@@ -756,9 +756,7 @@ export default function Home() {
                 href="#services"
                 onClick={(event) => handleAnchorClick(event, "#services")}
               >
-                {service.id === "vela_face" && lang === "ru"
-                  ? service.ru.title.replace(/\s*для лица\s*$/i, "")
-                  : service[lang].title}
+                {service[lang].title}
               </a>
             ))}
           </div>
