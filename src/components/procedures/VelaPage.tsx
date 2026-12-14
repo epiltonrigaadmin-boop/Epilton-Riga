@@ -12,7 +12,7 @@ const IMG = `/procedury/${VELA_SLUG}`;
 export const velaMedia = {
   hero: `${IMG}/hero.jpg`,
   video: "process",
-  gallery: ["device.jpg", "handpiece.jpg", "thigh.jpg", "side.jpg"],
+  gallery: ["handpiece.jpg", "thigh.jpg", "side.jpg"],
 };
 
 export type VelaCopy = {

@@ -52,7 +52,7 @@ const t: VelaCopy = {
       text: "Infrasarkanā enerģija, audiem to absorbējot, pārvēršas siltumā. Tā papildina RF iedarbību, nodrošinot papildu sasilšanu ādas virspusējiem slāņiem un zemādas audiem.",
     },
   ],
-  galleryAlt: ["VelaShape V-NINE aparāts EPIL_TON Rīga", "VelaShape manipula ar infrasarkano starojumu", "VelaShape procedūra augšstilba zonā", "VelaShape procedūra sānu zonā"],
+  galleryAlt: ["VelaShape manipula ar infrasarkano starojumu", "VelaShape procedūra augšstilba zonā", "VelaShape procedūra sānu zonā"],
   videoAlt: "VelaShape V-NINE procedūras video",
   comboLabel: "Tehnoloģiju apvienojums",
   comboTitle: "Kāda ir tehnoloģiju apvienojuma priekšrocība?",

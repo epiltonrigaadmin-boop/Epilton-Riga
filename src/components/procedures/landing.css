@@ -2032,8 +2032,9 @@
 
 .vs-gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  max-width: 860px;
   margin-top: 48px;
 }
 
@@ -2054,8 +2055,7 @@
 
 @media (max-width: 760px) {
   .vs-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
     margin-top: 32px;
   }
 
