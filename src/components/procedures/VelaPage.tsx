@@ -7,8 +7,12 @@ import "./rf.css";
 
 export const VELA_SLUG = "velashape-v-nine";
 
+const IMG = `/procedury/${VELA_SLUG}`;
+
 export const velaMedia = {
-  hero: "/images/services/vela-body.webp",
+  hero: `${IMG}/hero.jpg`,
+  video: "process",
+  gallery: ["device.jpg", "handpiece.jpg", "thigh.jpg", "side.jpg"],
 };
 
 export type VelaCopy = {
@@ -25,6 +29,8 @@ export type VelaCopy = {
   techLabel: string;
   techTitle: string;
   tech: { title: string; text: string }[];
+  galleryAlt: string[];
+  videoAlt: string;
   comboLabel: string;
   comboTitle: string;
   comboIntro: string;
@@ -78,7 +84,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
             </dl>
           </div>
           <figure className="v2-hero2-media vs-hero-media">
-            <img src={velaMedia.hero} alt={t.heroAlt} fetchPriority="high" />
+            <img src={velaMedia.hero} alt={t.heroAlt} fetchPriority="high" width={900} height={1125} />
             <div className="v2-hero-tag">
               <CalendarCheck size={18} />
               <div>
@@ -109,6 +115,13 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
               </li>
             ))}
           </ol>
+          <div className="vs-gallery">
+            {velaMedia.gallery.map((file, i) => (
+              <figure key={file} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
+                <img src={`${IMG}/${file}`} alt={t.galleryAlt[i] ?? t.heroAlt} loading="lazy" width={700} height={875} />
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -159,12 +172,22 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
       </section>
 
       <section className="v2-sec v2-soft" id="etapy">
-        <div className="v2-wrap rf-split">
+        <div className="v2-wrap rf-device">
+          <figure className="v2-video" data-reveal>
+            <video
+              src={`${IMG}/${velaMedia.video}.mp4`}
+              poster={`${IMG}/${velaMedia.video}-poster.jpg`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={t.videoAlt}
+            />
+          </figure>
           <div data-reveal>
             <p className="v2-label">{t.stepsLabel}</p>
             <h2>{t.stepsTitle}</h2>
-          </div>
-          <div data-reveal>
             <p className="v2-muted">{t.steps[0]}</p>
             <p className="v2-callout">{t.stepsCallout}</p>
             {t.steps.slice(1).map((p) => (
