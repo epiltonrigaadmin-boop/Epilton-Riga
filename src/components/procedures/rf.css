@@ -401,3 +401,41 @@
     width: calc(100% - 28px);
   }
 }
+
+@media (max-width: 760px) {
+  .rf-zones {
+    display: flex;
+    gap: 12px;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-top: 0;
+  }
+
+  .rf-zones::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rf-zones li,
+  .rf-zones li + li {
+    flex: 0 0 80%;
+    padding: 18px 0 4px;
+    border-top: 2px solid var(--plum);
+    border-bottom: 0;
+    scroll-snap-align: start;
+  }
+
+  .rf-zone-photo {
+    aspect-ratio: 1 / 1;
+    margin-bottom: 16px;
+  }
+
+  .rf-zones h3 {
+    margin-top: 10px;
+  }
+}

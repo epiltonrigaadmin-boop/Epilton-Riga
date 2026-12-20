@@ -2107,3 +2107,29 @@
     max-width: 280px;
   }
 }
+
+@media (max-width: 760px) {
+  .v2 .vs-gallery,
+  .v2 .am-gallery {
+    display: flex;
+    gap: 10px;
+    max-width: none;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .v2 .vs-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .v2 .vs-gallery figure {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
