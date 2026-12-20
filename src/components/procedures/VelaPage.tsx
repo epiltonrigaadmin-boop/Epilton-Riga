@@ -4,6 +4,7 @@ import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
 import "./landing.css";
 import "./rf.css";
+import { ProcedureReviews } from "./Reviews";
 
 export const VELA_SLUG = "velashape-v-nine";
 
@@ -169,6 +170,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
             <p className="v2-callout">{t.resultNote}</p>
           </div>
         </div>
+        <ProcedureReviews slug="velashape-v-nine" lang={lang} />
       </section>
 
       <section className="v2-sec v2-soft" id="etapy">

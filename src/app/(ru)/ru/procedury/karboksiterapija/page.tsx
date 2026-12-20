@@ -4,6 +4,7 @@ import { CalendarCheck, Check, MessageCircle } from "lucide-react";
 import { BeforeAfter, RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
 import "@/components/procedures/landing.css";
+import { ProcedureReviews } from "@/components/procedures/Reviews";
 
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
@@ -257,6 +258,7 @@ export default function KarboksiterapijaPage() {
             <p className="v2-fine">Потяните ползунок, чтобы сравнить. Результаты индивидуальны и могут отличаться.</p>
           </div>
         </div>
+        <ProcedureReviews slug="karboksiterapija" lang="ru" />
       </section>
 
       <section className="v2-sec">

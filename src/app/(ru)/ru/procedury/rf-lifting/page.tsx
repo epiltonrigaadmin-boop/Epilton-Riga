@@ -5,6 +5,7 @@ import { RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
 import "@/components/procedures/landing.css";
 import "@/components/procedures/rf.css";
+import { ProcedureReviews } from "@/components/procedures/Reviews";
 
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
@@ -330,6 +331,7 @@ export default function RfLiftingPage() {
             </p>
           </div>
         </div>
+        <ProcedureReviews slug="rf-lifting" lang="ru" />
       </section>
 
       <section className="v2-sec">

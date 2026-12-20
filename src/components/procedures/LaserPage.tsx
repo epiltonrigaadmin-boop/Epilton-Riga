@@ -4,6 +4,7 @@ import { BeforeAfter, RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
 import "./landing.css";
 import "./rf.css";
+import { ProcedureReviews } from "./Reviews";
 
 export const LASER_SLUG = "lazerepilacija";
 const IMG = `/procedury/${LASER_SLUG}`;
@@ -264,6 +265,7 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             </div>
           )}
         </div>
+        <ProcedureReviews slug="lazerepilacija" lang={lang} />
       </section>
 
       <section className="v2-sec v2-soft">

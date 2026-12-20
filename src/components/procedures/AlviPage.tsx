@@ -4,6 +4,7 @@ import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
 import "./landing.css";
 import "./rf.css";
+import { ProcedureReviews } from "./Reviews";
 
 export const ALVI_SLUG = "alvi-prague-3-v-1";
 
@@ -264,6 +265,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
             <p className="v2-callout">{t.resultNote}</p>
           </div>
         </div>
+        <ProcedureReviews slug="alvi-prague-3-v-1" lang={lang} />
       </section>
 
       <section className="v2-sec v2-soft" id="protivopokazaniya">

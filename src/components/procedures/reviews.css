@@ -1,0 +1,105 @@
+.v2 .rv-in {
+  margin-top: 64px;
+}
+
+.v2 .rv-head h3 {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.v2 .rv-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.v2 .rv-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+.v2 .v2-soft .rv-card {
+  background: #fff;
+}
+
+.v2 .rv-mark {
+  color: var(--rose-2);
+}
+
+.v2 .rv-card blockquote {
+  flex: 1;
+  margin: 10px 0 14px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.v2 .rv-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.v2 .rv-stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #e2a93b;
+}
+
+.v2 .rv-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1020px) {
+  .v2 .rv-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .v2 .rv-in {
+    margin-top: 44px;
+  }
+
+  .v2 .rv-head h3 {
+    font-size: 20px;
+  }
+
+  .v2 .rv-list {
+    display: flex;
+    gap: 10px;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .v2 .rv-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .v2 .rv-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}
