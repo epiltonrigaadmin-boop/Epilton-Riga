@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { VelaPage, VELA_SLUG, type VelaCopy } from "@/components/procedures/VelaPage";
 import { pageMetadata } from "@/lib/seo";
-import { loadProcedurePrices } from "@/lib/procedurePrices";
 
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
@@ -96,9 +95,6 @@ const t: VelaCopy = {
   finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Rīga",
 };
 
-export const revalidate = 300;
-
-export default async function Page() {
-  const prices = await loadProcedurePrices("velashape-v-nine", "ru");
-  return <VelaPage lang="ru" t={t} prices={prices} />;
+export default function Page() {
+  return <VelaPage lang="ru" t={t} />;
 }

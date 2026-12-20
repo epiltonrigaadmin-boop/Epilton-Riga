@@ -2,8 +2,6 @@ import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { BeforeAfter, RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
-import { HeroPriceLine, PriceOfferStrip, PriceRangeStrip, PriceSchema, stickyPrice } from "./PriceTouch";
-import type { ProcedurePrices } from "@/lib/procedurePrices";
 import "./landing.css";
 import "./rf.css";
 
@@ -92,14 +90,13 @@ export type LaserCopy = {
   finalText: string;
 };
 
-export function LaserPage({ lang, t, prices = null }: { lang: Lang; t: LaserCopy; prices?: ProcedurePrices | null }) {
+export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
   const hasBa = laserMedia.beforeAfter.length > 0;
 
   return (
     <main className="v2 rf">
       <RevealObserver />
       <LandingHeader lang={lang} slug={LASER_SLUG} nav={t.nav} />
-      <PriceSchema prices={prices} lang={lang} slug={LASER_SLUG} serviceName={`${t.title} — ${t.titleEm}`} />
 
       <section className="v2-hero2">
         <div className="v2-wrap v2-hero2-grid">
@@ -118,7 +115,6 @@ export function LaserPage({ lang, t, prices = null }: { lang: Lang; t: LaserCopy
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
-            <HeroPriceLine prices={prices} lang={lang} />
             <dl className="v2-proof">
               {t.proof.map(([dt, dd]) => (
                 <div key={dt}>
@@ -172,7 +168,6 @@ export function LaserPage({ lang, t, prices = null }: { lang: Lang; t: LaserCopy
             <p className="v2-fine">{t.whatNote}</p>
           </div>
         </div>
-        <PriceRangeStrip prices={prices} lang={lang} unit="zone" />
       </section>
 
       <section className="v2-sec v2-dark">
@@ -269,7 +264,6 @@ export function LaserPage({ lang, t, prices = null }: { lang: Lang; t: LaserCopy
             </div>
           )}
         </div>
-        <PriceOfferStrip prices={prices} lang={lang} />
       </section>
 
       <section className="v2-sec v2-soft">
@@ -344,7 +338,7 @@ export function LaserPage({ lang, t, prices = null }: { lang: Lang; t: LaserCopy
         </div>
       </section>
 
-      <LandingFooter lang={lang} price={stickyPrice(prices, lang)} />
+      <LandingFooter lang={lang} />
     </main>
   );
 }

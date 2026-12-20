@@ -3,8 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle } from "lucide-react";
 import { BeforeAfter, RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
-import { HeroPriceLine, PriceOfferStrip, PriceRangeStrip, PriceSchema, stickyPrice } from "@/components/procedures/PriceTouch";
-import { loadProcedurePrices } from "@/lib/procedurePrices";
 import "@/components/procedures/landing.css";
 
 export const metadata: Metadata = pageMetadata({
@@ -63,15 +61,10 @@ const steps = [
   },
 ];
 
-export const revalidate = 300;
-
-export default async function KarboksiterapijaPage() {
-  const prices = await loadProcedurePrices("karboksiterapija", "ru");
-
+export default function KarboksiterapijaPage() {
   return (
     <main className="v2">
       <RevealObserver />
-      <PriceSchema prices={prices} lang="ru" slug="karboksiterapija" serviceName="Карбокситерапия" />
 
       <LandingHeader
         lang="ru"
@@ -106,7 +99,6 @@ export default async function KarboksiterapijaPage() {
               <MessageCircle size={18} /> WhatsApp
             </a>
           </div>
-          <HeroPriceLine prices={prices} lang="ru" />
           <dl className="v2-proof">
             <div>
               <dt>0</dt>
@@ -192,7 +184,6 @@ export default async function KarboksiterapijaPage() {
             </p>
           </div>
         </div>
-        <PriceRangeStrip prices={prices} lang="ru" />
       </section>
 
       <section className="v2-sec v2-dark">
@@ -266,7 +257,6 @@ export default async function KarboksiterapijaPage() {
             <p className="v2-fine">Потяните ползунок, чтобы сравнить. Результаты индивидуальны и могут отличаться.</p>
           </div>
         </div>
-        <PriceOfferStrip prices={prices} lang="ru" />
       </section>
 
       <section className="v2-sec">
@@ -306,7 +296,7 @@ export default async function KarboksiterapijaPage() {
         </div>
       </section>
 
-      <LandingFooter lang="ru" price={stickyPrice(prices, "ru")} />
+      <LandingFooter lang="ru" />
     </main>
   );
 }

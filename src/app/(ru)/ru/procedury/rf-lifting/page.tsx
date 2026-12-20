@@ -3,8 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import { RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
-import { HeroPriceLine, PriceOfferStrip, PriceRangeStrip, PriceSchema, stickyPrice } from "@/components/procedures/PriceTouch";
-import { loadProcedurePrices } from "@/lib/procedurePrices";
 import "@/components/procedures/landing.css";
 import "@/components/procedures/rf.css";
 
@@ -59,15 +57,10 @@ const suitable = [
   "Необходимость поддержания качества и тонуса кожи.",
 ];
 
-export const revalidate = 300;
-
-export default async function RfLiftingPage() {
-  const prices = await loadProcedurePrices("rf-lifting", "ru");
-
+export default function RfLiftingPage() {
   return (
     <main className="v2 rf">
       <RevealObserver />
-      <PriceSchema prices={prices} lang="ru" slug="rf-lifting" serviceName="RF-лифтинг лица, шеи и декольте" />
       <LandingHeader
         lang="ru"
         slug="rf-lifting"
@@ -104,7 +97,6 @@ export default async function RfLiftingPage() {
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
-          <HeroPriceLine prices={prices} lang="ru" />
             <dl className="v2-proof">
               <div>
                 <dt>3</dt>
@@ -210,7 +202,6 @@ export default async function RfLiftingPage() {
             </p>
           </div>
         </div>
-        <PriceRangeStrip prices={prices} lang="ru" />
       </section>
 
       <section className="v2-sec">
@@ -339,7 +330,6 @@ export default async function RfLiftingPage() {
             </p>
           </div>
         </div>
-        <PriceOfferStrip prices={prices} lang="ru" />
       </section>
 
       <section className="v2-sec">
@@ -419,7 +409,7 @@ export default async function RfLiftingPage() {
         </div>
       </section>
 
-      <LandingFooter lang="ru" price={stickyPrice(prices, "ru")} />
+      <LandingFooter lang="ru" />
     </main>
   );
 }

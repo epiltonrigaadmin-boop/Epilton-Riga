@@ -2,8 +2,6 @@ import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
-import { HeroPriceLine, PriceOfferStrip, PriceRangeStrip, PriceSchema, stickyPrice } from "./PriceTouch";
-import type { ProcedurePrices } from "@/lib/procedurePrices";
 import "./landing.css";
 import "./rf.css";
 
@@ -53,12 +51,11 @@ export type VelaCopy = {
   finalText: string;
 };
 
-export function VelaPage({ lang, t, prices = null }: { lang: Lang; t: VelaCopy; prices?: ProcedurePrices | null }) {
+export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
   return (
     <main className="v2 rf">
       <RevealObserver />
       <LandingHeader lang={lang} slug={VELA_SLUG} nav={t.nav} />
-      <PriceSchema prices={prices} lang={lang} slug={VELA_SLUG} serviceName={`${t.title} — ${t.titleEm}`} />
 
       <section className="v2-hero2">
         <div className="v2-wrap v2-hero2-grid">
@@ -77,7 +74,6 @@ export function VelaPage({ lang, t, prices = null }: { lang: Lang; t: VelaCopy; 
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
-            <HeroPriceLine prices={prices} lang={lang} />
             <dl className="v2-proof">
               {t.proof.map(([dt, dd]) => (
                 <div key={dt}>
@@ -127,7 +123,6 @@ export function VelaPage({ lang, t, prices = null }: { lang: Lang; t: VelaCopy; 
             ))}
           </div>
         </div>
-        <PriceRangeStrip prices={prices} lang={lang} />
       </section>
 
       <section className="v2-sec v2-dark" id="sochetanie">
@@ -174,7 +169,6 @@ export function VelaPage({ lang, t, prices = null }: { lang: Lang; t: VelaCopy; 
             <p className="v2-callout">{t.resultNote}</p>
           </div>
         </div>
-        <PriceOfferStrip prices={prices} lang={lang} />
       </section>
 
       <section className="v2-sec v2-soft" id="etapy">
@@ -231,7 +225,7 @@ export function VelaPage({ lang, t, prices = null }: { lang: Lang; t: VelaCopy; 
         </div>
       </section>
 
-      <LandingFooter lang={lang} price={stickyPrice(prices, lang)} />
+      <LandingFooter lang={lang} />
     </main>
   );
 }
