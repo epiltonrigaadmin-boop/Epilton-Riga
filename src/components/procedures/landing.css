@@ -2067,3 +2067,43 @@
 .v2 .v2-hero2-media img {
   height: auto;
 }
+
+.v2 .am-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: none;
+}
+
+.am-cream-photo {
+  margin: 28px 0 0;
+  max-width: 360px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.am-cream-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.am-steps-video {
+  justify-self: start;
+  max-width: 260px;
+  margin-top: 28px;
+}
+
+.am-steps-video video {
+  aspect-ratio: 9 / 13;
+}
+
+@media (max-width: 760px) {
+  .v2 .am-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .am-cream-photo {
+    max-width: 280px;
+  }
+}

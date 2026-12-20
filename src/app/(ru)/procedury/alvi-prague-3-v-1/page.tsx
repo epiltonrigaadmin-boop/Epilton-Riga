@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Аппаратный массаж тела Alvi Prague 3 в 1: вакуум, RF и кавитация | EPIL_TON Rīga",
   description:
     "Комплексный аппаратный массаж тела на Alvi Prague PX-7000 в Риге: вакуумный массаж, RF-лифтинг и ультразвуковая кавитация. 60 минут. Kurzemes prospekts 15b.",
-  image: "/images/og/rf-lifting.jpg",
+  image: "/images/og/alvi-prague-3-v-1.jpg",
 });
 
 const t: AlviCopy = {
@@ -30,8 +30,16 @@ const t: AlviCopy = {
     ["60", "минут"],
     ["PX-7000", "аппарат Alvi Prague"],
   ],
-  heroAlt: "Аппарат Alvi Prague PX-7000 в EPIL_TON Rīga",
+  heroAlt: "Аппаратный массаж Alvi Prague 3 в 1 в EPIL_TON Rīga",
   heroTag: ["Запись открыта", "Kurzemes prospekts 15b, Rīga"],
+  galleryAlt: [
+    "Аппарат Alvi Prague PX-7000 в EPIL_TON Rīga",
+    "Вакуумные манипулы аппарата Alvi Prague",
+    "Аппаратный массаж зоны бедра",
+    "Аппаратный массаж ног",
+  ],
+  creamAlt: "Нанесение крема перед аппаратным массажем",
+  videoAlt: "Настройка аппарата Alvi Prague PX-7000",
   techLabel: "Технологии",
   techTitle: "Как работает аппарат?",
   tech: [

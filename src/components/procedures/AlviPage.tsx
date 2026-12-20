@@ -7,8 +7,13 @@ import "./rf.css";
 
 export const ALVI_SLUG = "alvi-prague-3-v-1";
 
+const IMG = `/procedury/${ALVI_SLUG}`;
+
 export const alviMedia = {
-  hero: "/images/services/alvi-prague.webp",
+  hero: `${IMG}/hero.jpg`,
+  gallery: ["device.jpg", "handpieces.jpg", "thigh.jpg", "leg.jpg"],
+  cream: `${IMG}/cream.jpg`,
+  video: "process",
 };
 
 type Tech = { title: string; text: string[]; note?: string };
@@ -24,6 +29,9 @@ export type AlviCopy = {
   proof: [string, string][];
   heroAlt: string;
   heroTag: [string, string];
+  galleryAlt: string[];
+  creamAlt: string;
+  videoAlt: string;
   techLabel: string;
   techTitle: string;
   tech: Tech[];
@@ -91,7 +99,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
             </dl>
           </div>
           <figure className="v2-hero2-media">
-            <img src={alviMedia.hero} alt={t.heroAlt} />
+            <img src={alviMedia.hero} alt={t.heroAlt} fetchPriority="high" width={900} height={1125} />
             <div className="v2-hero-tag">
               <CalendarCheck size={18} />
               <div>
@@ -125,6 +133,13 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
               </li>
             ))}
           </ol>
+          <div className="vs-gallery am-gallery">
+            {alviMedia.gallery.map((file, i) => (
+              <figure key={file} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
+                <img src={`${IMG}/${file}`} alt={t.galleryAlt[i] ?? t.heroAlt} loading="lazy" width={700} height={875} />
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -138,6 +153,9 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
                 {p}
               </p>
             ))}
+            <figure className="am-cream-photo">
+              <img src={alviMedia.cream} alt={t.creamAlt} loading="lazy" width={700} height={875} />
+            </figure>
           </div>
           <div data-reveal>
             <details className="am-details">
@@ -187,6 +205,18 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
               <Clock size={18} /> {t.duration}
             </p>
             <BookBtn variant="outline">{t.book}</BookBtn>
+            <figure className="v2-video am-steps-video">
+              <video
+                src={`${IMG}/${alviMedia.video}.mp4`}
+                poster={`${IMG}/${alviMedia.video}-poster.jpg`}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={t.videoAlt}
+              />
+            </figure>
           </div>
           <ol className="v2-steps v2-steps-v">
             <li data-reveal>
