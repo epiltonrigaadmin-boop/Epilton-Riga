@@ -15,7 +15,9 @@ export const metadata: Metadata = pageMetadata({
   image: "/images/og/rf-lifting.jpg",
 });
 
-const HERO_IMG = "/images/services/vela-face-treatment.jpeg";
+const IMG = "/procedury/rf-lifting";
+const HERO_IMG = `${IMG}/hero.jpg`;
+const ZONE_IMG = [`${IMG}/zone-face.jpg`, `${IMG}/zone-neck.jpg`, `${IMG}/zone-decollete.jpg`];
 const DEVICE_IMG = "/images/services/alvi-prague.webp";
 
 const zones = [
@@ -111,7 +113,7 @@ export default function RfLiftingPage() {
             </dl>
           </div>
           <figure className="v2-hero2-media">
-            <img src={HERO_IMG} alt="RF-лифтинг в EPIL_TON Rīga" />
+            <img src={HERO_IMG} alt="RF-лифтинг в EPIL_TON Rīga" fetchPriority="high" width={900} height={1125} />
             <div className="v2-hero-tag">
               <CalendarCheck size={18} />
               <div>
@@ -175,6 +177,9 @@ export default function RfLiftingPage() {
           <div data-reveal>
             <p className="v2-label light">Технология</p>
             <h2>Как радиочастотная энергия воздействует на кожу?</h2>
+            <figure className="rf-tech-photo">
+              <img src={`${IMG}/forehead.jpg`} alt="RF-лифтинг зоны лба" loading="lazy" width={700} height={875} />
+            </figure>
           </div>
           <div className="rf-dark-text" data-reveal>
             <p>
@@ -212,6 +217,7 @@ export default function RfLiftingPage() {
           <ol className="rf-zones">
             {zones.map(([name, text], i) => (
               <li key={name} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
+                <img className="rf-zone-photo" src={ZONE_IMG[i]} alt={`RF-лифтинг: ${name}`} loading="lazy" width={700} height={700} />
                 <span>0{i + 1}</span>
                 <h3>{name}</h3>
                 <p>{text}</p>
@@ -267,6 +273,18 @@ export default function RfLiftingPage() {
             <p className="v2-label">Этапы</p>
             <h2>Как проходит процедура?</h2>
             <BookBtn variant="outline">Записаться на процедуру</BookBtn>
+            <figure className="v2-video rf-steps-video">
+              <video
+                src={`${IMG}/process.mp4`}
+                poster={`${IMG}/process-poster.jpg`}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Видео процедуры RF-лифтинга"
+              />
+            </figure>
           </div>
           <ol className="v2-steps v2-steps-v">
             {steps.map(([title, text], i) => (
