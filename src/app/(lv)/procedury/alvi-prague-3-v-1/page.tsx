@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AlviPage, ALVI_SLUG, type AlviCopy } from "@/components/procedures/AlviPage";
 import { pageMetadata } from "@/lib/seo";
+import { loadProcedurePrices } from "@/lib/procedurePrices";
 
 export const metadata: Metadata = pageMetadata({
   lang: "lv",
@@ -154,6 +155,9 @@ const t: AlviCopy = {
   finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Rīga",
 };
 
-export default function Page() {
-  return <AlviPage lang="lv" t={t} />;
+export const revalidate = 300;
+
+export default async function Page() {
+  const prices = await loadProcedurePrices("alvi-prague-3-v-1", "lv");
+  return <AlviPage lang="lv" t={t} prices={prices} />;
 }

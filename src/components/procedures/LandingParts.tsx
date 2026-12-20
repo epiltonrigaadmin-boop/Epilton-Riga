@@ -2,6 +2,7 @@ import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
 import { ProceduresMenu } from "@/components/ProceduresMenu";
 import { procedureHref } from "@/data/procedures";
+import { PriceFloat } from "./PriceFloat";
 
 export const links = fallbackContent.links;
 
@@ -80,7 +81,7 @@ export function LandingHeader({
   );
 }
 
-export function LandingFooter({ lang = "ru" }: { lang?: Lang }) {
+export function LandingFooter({ lang = "ru", price = null }: { lang?: Lang; price?: string | null }) {
   const t = ui[lang];
 
   return (
@@ -95,10 +96,12 @@ export function LandingFooter({ lang = "ru" }: { lang?: Lang }) {
         <a href={links.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
           <MessageCircle size={20} />
         </a>
+        {price ? <span className="v2-sticky-price">{price}</span> : null}
         <a className="v2-sticky-main" href={links.booking} target="_blank" rel="noreferrer">
           {t.bookProcedure}
         </a>
       </div>
+      <PriceFloat price={price} label={t.book} href={links.booking} />
     </>
   );
 }

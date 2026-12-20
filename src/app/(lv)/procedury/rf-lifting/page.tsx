@@ -3,6 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import { RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import { HeroPriceLine, PriceOfferStrip, PriceRangeStrip, PriceSchema, stickyPrice } from "@/components/procedures/PriceTouch";
+import { loadProcedurePrices } from "@/lib/procedurePrices";
 import "@/components/procedures/landing.css";
 import "@/components/procedures/rf.css";
 
@@ -57,10 +59,15 @@ const suitable = [
   "Nepieciešamība uzturēt ādas kvalitāti un tonusu.",
 ];
 
-export default function RfLiftingPageLv() {
+export const revalidate = 300;
+
+export default async function RfLiftingPageLv() {
+  const prices = await loadProcedurePrices("rf-lifting", "lv");
+
   return (
     <main className="v2 rf">
       <RevealObserver />
+      <PriceSchema prices={prices} lang="lv" slug="rf-lifting" serviceName="RF liftings sejai, kaklam un dekoltē" />
       <LandingHeader
         lang="lv"
         slug="rf-lifting"
@@ -97,6 +104,7 @@ export default function RfLiftingPageLv() {
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
+          <HeroPriceLine prices={prices} lang="lv" />
             <dl className="v2-proof">
               <div>
                 <dt>3</dt>
@@ -200,6 +208,7 @@ export default function RfLiftingPageLv() {
             </p>
           </div>
         </div>
+        <PriceRangeStrip prices={prices} lang="lv" />
       </section>
 
       <section className="v2-sec">
@@ -328,6 +337,7 @@ export default function RfLiftingPageLv() {
             </p>
           </div>
         </div>
+        <PriceOfferStrip prices={prices} lang="lv" />
       </section>
 
       <section className="v2-sec">
@@ -405,7 +415,7 @@ export default function RfLiftingPageLv() {
         </div>
       </section>
 
-      <LandingFooter lang="lv" />
+      <LandingFooter lang="lv" price={stickyPrice(prices, "lv")} />
     </main>
   );
 }
