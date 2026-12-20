@@ -18,4 +18,4 @@ export const procedures: ProcedureLink[] = [
 ];
 
 export const procedureHref = (slug: string, lang: "ru" | "lv" = "ru") =>
-  lang === "lv" ? `/lv/procedury/${slug}` : `/procedury/${slug}`;
+  lang === "ru" ? `/ru/procedury/${slug}` : `/procedury/${slug}`;

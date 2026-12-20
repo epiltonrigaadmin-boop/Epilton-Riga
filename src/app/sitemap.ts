@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lv: `${siteUrl}${localePath("lv", path)}`,
     };
 
-    return (["ru", "lv"] as const).map((lang) => ({
+    return (["lv", "ru"] as const).map((lang) => ({
       url: languages[lang],
       lastModified,
       changeFrequency: "monthly" as const,

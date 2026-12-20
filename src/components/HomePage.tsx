@@ -451,7 +451,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
               <a
                 key={code}
                 className={lang === code ? "active" : ""}
-                href={code === "lv" ? "/lv" : "/"}
+                href={code === "ru" ? "/ru" : "/"}
                 hrefLang={code}
                 lang={code}
                 aria-current={lang === code ? "page" : undefined}
@@ -460,7 +460,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                     event.preventDefault();
                     return;
                   }
-                  event.currentTarget.href = (code === "lv" ? "/lv" : "/") + window.location.hash;
+                  event.currentTarget.href = (code === "ru" ? "/ru" : "/") + window.location.hash;
                 }}
               >
                 {code.toUpperCase()}

@@ -6,7 +6,7 @@ export const ogImage = "/images/brand/og-image.png";
 
 export const localePath = (lang: Lang, path = "") => {
   const clean = path.replace(/^\/+/, "");
-  if (lang === "lv") return clean ? `/lv/${clean}` : "/lv";
+  if (lang === "ru") return clean ? `/ru/${clean}` : "/ru";
   return clean ? `/${clean}` : "/";
 };
 
@@ -43,7 +43,7 @@ export function pageMetadata({
       languages: {
         ru: localePath("ru", path),
         lv: localePath("lv", path),
-        "x-default": localePath("ru", path),
+        "x-default": localePath("lv", path),
       },
     },
     openGraph: {

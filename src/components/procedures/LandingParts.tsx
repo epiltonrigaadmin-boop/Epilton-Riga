@@ -10,15 +10,15 @@ const ui = {
     book: "Записаться",
     bookProcedure: "Записаться на процедуру",
     allProcedures: "← Все процедуры",
-    home: "/",
-    services: "/#services",
+    home: "/ru",
+    services: "/ru#services",
   },
   lv: {
     book: "Pierakstīties",
     bookProcedure: "Pierakstīties procedūrai",
     allProcedures: "← Visas procedūras",
-    home: "/lv",
-    services: "/lv#services",
+    home: "/",
+    services: "/#services",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
