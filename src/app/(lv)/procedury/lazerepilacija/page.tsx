@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LaserPage, LASER_SLUG, type LaserCopy } from "@/components/procedures/LaserPage";
 import { pageMetadata } from "@/lib/seo";
+import { loadProcedurePrices } from "@/lib/procedurePrices";
 
 export const metadata: Metadata = pageMetadata({
   lang: "lv",
@@ -114,6 +115,9 @@ const t: LaserCopy = {
   finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Rīga",
 };
 
-export default function Page() {
-  return <LaserPage lang="lv" t={t} />;
+export const revalidate = 300;
+
+export default async function Page() {
+  const prices = await loadProcedurePrices("lazerepilacija", "lv");
+  return <LaserPage lang="lv" t={t} prices={prices} />;
 }

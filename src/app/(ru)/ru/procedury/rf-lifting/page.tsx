@@ -3,6 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import { RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import { HeroPrice, PriceBlock, stickyPrice } from "@/components/procedures/PriceBlock";
+import { loadProcedurePrices } from "@/lib/procedurePrices";
 import "@/components/procedures/landing.css";
 import "@/components/procedures/rf.css";
 
@@ -57,13 +59,18 @@ const suitable = [
   "Необходимость поддержания качества и тонуса кожи.",
 ];
 
-export default function RfLiftingPage() {
+export const revalidate = 300;
+
+export default async function RfLiftingPage() {
+  const prices = await loadProcedurePrices("rf-lifting", "ru");
+
   return (
     <main className="v2 rf">
       <RevealObserver />
       <LandingHeader
         lang="ru"
         slug="rf-lifting"
+        prices={!!prices}
         nav={[
           ["kozha", "Почему кожа теряет упругость"],
           ["etapy", "Как проходит"],
@@ -97,6 +104,7 @@ export default function RfLiftingPage() {
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
+            <HeroPrice prices={prices} lang="ru" />
             <dl className="v2-proof">
               <div>
                 <dt>3</dt>
@@ -267,6 +275,8 @@ export default function RfLiftingPage() {
         </div>
       </section>
 
+      <PriceBlock prices={prices} lang="ru" slug="rf-lifting" serviceName="RF-лифтинг лица, шеи и декольте" />
+
       <section className="v2-sec" id="etapy">
         <div className="v2-wrap rf-steps-layout">
           <div className="rf-steps-head" data-reveal>
@@ -409,7 +419,7 @@ export default function RfLiftingPage() {
         </div>
       </section>
 
-      <LandingFooter lang="ru" />
+      <LandingFooter lang="ru" price={stickyPrice(prices, "ru")} />
     </main>
   );
 }

@@ -2,6 +2,8 @@ import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
+import { HeroPrice, PriceBlock, stickyPrice } from "./PriceBlock";
+import type { ProcedurePrices } from "@/lib/procedurePrices";
 import "./landing.css";
 import "./rf.css";
 
@@ -51,11 +53,11 @@ export type VelaCopy = {
   finalText: string;
 };
 
-export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
+export function VelaPage({ lang, t, prices = null }: { lang: Lang; t: VelaCopy; prices?: ProcedurePrices | null }) {
   return (
     <main className="v2 rf">
       <RevealObserver />
-      <LandingHeader lang={lang} slug={VELA_SLUG} nav={t.nav} />
+      <LandingHeader lang={lang} slug={VELA_SLUG} nav={t.nav} prices={!!prices} />
 
       <section className="v2-hero2">
         <div className="v2-wrap v2-hero2-grid">
@@ -74,6 +76,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
+            <HeroPrice prices={prices} lang={lang} />
             <dl className="v2-proof">
               {t.proof.map(([dt, dd]) => (
                 <div key={dt}>
@@ -171,6 +174,8 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
         </div>
       </section>
 
+      <PriceBlock prices={prices} lang={lang} slug={VELA_SLUG} serviceName={`${t.title} — ${t.titleEm}`} />
+
       <section className="v2-sec v2-soft" id="etapy">
         <div className="v2-wrap rf-device">
           <figure className="v2-video" data-reveal>
@@ -225,7 +230,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
         </div>
       </section>
 
-      <LandingFooter lang={lang} />
+      <LandingFooter lang={lang} price={stickyPrice(prices, lang)} />
     </main>
   );
 }

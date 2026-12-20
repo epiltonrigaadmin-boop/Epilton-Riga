@@ -3,6 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle } from "lucide-react";
 import { BeforeAfter, RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import { HeroPrice, PriceBlock, stickyPrice } from "@/components/procedures/PriceBlock";
+import { loadProcedurePrices } from "@/lib/procedurePrices";
 import "@/components/procedures/landing.css";
 
 export const metadata: Metadata = pageMetadata({
@@ -61,7 +63,11 @@ const steps = [
   },
 ];
 
-export default function KarboksiterapijaPage() {
+export const revalidate = 300;
+
+export default async function KarboksiterapijaPage() {
+  const prices = await loadProcedurePrices("karboksiterapija", "ru");
+
   return (
     <main className="v2">
       <RevealObserver />
@@ -69,6 +75,7 @@ export default function KarboksiterapijaPage() {
       <LandingHeader
         lang="ru"
         slug="karboksiterapija"
+        prices={!!prices}
         nav={[
           ["chto-eto", "О процедуре"],
           ["komu", "Кому подходит"],
@@ -99,6 +106,7 @@ export default function KarboksiterapijaPage() {
               <MessageCircle size={18} /> WhatsApp
             </a>
           </div>
+          <HeroPrice prices={prices} lang="ru" />
           <dl className="v2-proof">
             <div>
               <dt>0</dt>
@@ -204,6 +212,8 @@ export default function KarboksiterapijaPage() {
         </div>
       </section>
 
+      <PriceBlock prices={prices} lang="ru" slug="karboksiterapija" serviceName="Карбокситерапия" />
+
       <section className="v2-sec" id="etapy">
         <div className="v2-wrap">
           <div className="v2-head" data-reveal>
@@ -296,7 +306,7 @@ export default function KarboksiterapijaPage() {
         </div>
       </section>
 
-      <LandingFooter lang="ru" />
+      <LandingFooter lang="ru" price={stickyPrice(prices, "ru")} />
     </main>
   );
 }
