@@ -3,8 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import { RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
-import { HeroPrice, PriceBlock, stickyPrice } from "@/components/procedures/PriceBlock";
-import { loadProcedurePrices } from "@/lib/procedurePrices";
 import "@/components/procedures/landing.css";
 import "@/components/procedures/rf.css";
 
@@ -59,18 +57,13 @@ const suitable = [
   "Nepieciešamība uzturēt ādas kvalitāti un tonusu.",
 ];
 
-export const revalidate = 300;
-
-export default async function RfLiftingPageLv() {
-  const prices = await loadProcedurePrices("rf-lifting", "lv");
-
+export default function RfLiftingPageLv() {
   return (
     <main className="v2 rf">
       <RevealObserver />
       <LandingHeader
         lang="lv"
         slug="rf-lifting"
-        prices={!!prices}
         nav={[
           ["kozha", "Kāpēc āda zaudē elastību"],
           ["etapy", "Kā notiek"],
@@ -104,7 +97,6 @@ export default async function RfLiftingPageLv() {
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
-            <HeroPrice prices={prices} lang="lv" />
             <dl className="v2-proof">
               <div>
                 <dt>3</dt>
@@ -273,8 +265,6 @@ export default async function RfLiftingPageLv() {
         </div>
       </section>
 
-      <PriceBlock prices={prices} lang="lv" slug="rf-lifting" serviceName="RF liftings sejai, kaklam un dekoltē" />
-
       <section className="v2-sec" id="etapy">
         <div className="v2-wrap rf-steps-layout">
           <div className="rf-steps-head" data-reveal>
@@ -415,7 +405,7 @@ export default async function RfLiftingPageLv() {
         </div>
       </section>
 
-      <LandingFooter lang="lv" price={stickyPrice(prices, "lv")} />
+      <LandingFooter lang="lv" />
     </main>
   );
 }

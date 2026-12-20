@@ -2,8 +2,6 @@ import { CalendarCheck, Check, ChevronDown, Clock, MessageCircle, ShieldAlert } 
 import type { Lang } from "@/data/fallbackContent";
 import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
-import { HeroPrice, PriceBlock, stickyPrice } from "./PriceBlock";
-import type { ProcedurePrices } from "@/lib/procedurePrices";
 import "./landing.css";
 import "./rf.css";
 
@@ -68,11 +66,11 @@ export type AlviCopy = {
   finalText: string;
 };
 
-export function AlviPage({ lang, t, prices = null }: { lang: Lang; t: AlviCopy; prices?: ProcedurePrices | null }) {
+export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
   return (
     <main className="v2 rf">
       <RevealObserver />
-      <LandingHeader lang={lang} slug={ALVI_SLUG} nav={t.nav} prices={!!prices} />
+      <LandingHeader lang={lang} slug={ALVI_SLUG} nav={t.nav} />
 
       <section className="v2-hero2">
         <div className="v2-wrap v2-hero2-grid">
@@ -91,7 +89,6 @@ export function AlviPage({ lang, t, prices = null }: { lang: Lang; t: AlviCopy; 
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
-            <HeroPrice prices={prices} lang={lang} />
             <dl className="v2-proof">
               {t.proof.map(([dt, dd]) => (
                 <div key={dt}>
@@ -199,8 +196,6 @@ export function AlviPage({ lang, t, prices = null }: { lang: Lang; t: AlviCopy; 
         </div>
       </section>
 
-      <PriceBlock prices={prices} lang={lang} slug={ALVI_SLUG} serviceName={`${t.title} — ${t.titleEm}`} />
-
       <section className="v2-sec v2-soft" id="etapy">
         <div className="v2-wrap rf-steps-layout">
           <div className="rf-steps-head" data-reveal>
@@ -297,7 +292,7 @@ export function AlviPage({ lang, t, prices = null }: { lang: Lang; t: AlviCopy; 
         </div>
       </section>
 
-      <LandingFooter lang={lang} price={stickyPrice(prices, lang)} />
+      <LandingFooter lang={lang} />
     </main>
   );
 }

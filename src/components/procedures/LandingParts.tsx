@@ -12,7 +12,6 @@ const ui = {
     allProcedures: "← Все процедуры",
     home: "/ru",
     services: "/ru#services",
-    prices: "Цены",
   },
   lv: {
     book: "Pierakstīties",
@@ -20,7 +19,6 @@ const ui = {
     allProcedures: "← Visas procedūras",
     home: "/",
     services: "/#services",
-    prices: "Cenas",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -39,15 +37,12 @@ export function LandingHeader({
   nav,
   lang = "ru",
   slug,
-  prices = false,
 }: {
   nav: [string, string][];
   lang?: Lang;
   slug: string;
-  prices?: boolean;
 }) {
   const t = ui[lang];
-  const items: [string, string][] = prices ? [...nav, ["ceny", t.prices]] : nav;
 
   return (
     <header className="v2-top">
@@ -55,7 +50,7 @@ export function LandingHeader({
         EPIL_TON <span>Riga</span>
       </a>
       <nav>
-        {items.map(([id, label]) => (
+        {nav.map(([id, label]) => (
           <a key={id} href={`#${id}`}>
             {label}
           </a>
@@ -85,7 +80,7 @@ export function LandingHeader({
   );
 }
 
-export function LandingFooter({ lang = "ru", price = null }: { lang?: Lang; price?: string | null }) {
+export function LandingFooter({ lang = "ru" }: { lang?: Lang }) {
   const t = ui[lang];
 
   return (
@@ -100,11 +95,6 @@ export function LandingFooter({ lang = "ru", price = null }: { lang?: Lang; pric
         <a href={links.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
           <MessageCircle size={20} />
         </a>
-        {price ? (
-          <a className="v2-sticky-price" href="#ceny">
-            {price}
-          </a>
-        ) : null}
         <a className="v2-sticky-main" href={links.booking} target="_blank" rel="noreferrer">
           {t.bookProcedure}
         </a>
