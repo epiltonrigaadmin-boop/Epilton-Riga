@@ -59,7 +59,7 @@ export function LandingHeader({
       <div className="v2-top-actions">
         <ProceduresMenu tone="dark" lang={lang} />
         <div className="v2-lang" aria-label="Language">
-          {(["ru", "lv"] as Lang[]).map((code) => (
+          {(["lv", "ru"] as Lang[]).map((code) => (
             <a
               key={code}
               className={code === lang ? "active" : ""}

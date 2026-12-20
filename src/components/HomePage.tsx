@@ -447,7 +447,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
 
         <div className="header-actions">
           <div className="lang-switch" aria-label="Language">
-            {(["ru", "lv"] as Lang[]).map((code) => (
+            {(["lv", "ru"] as Lang[]).map((code) => (
               <a
                 key={code}
                 className={lang === code ? "active" : ""}
