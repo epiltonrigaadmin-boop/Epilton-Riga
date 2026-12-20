@@ -6,13 +6,13 @@ import "./reviews.css";
 const copy = {
   ru: {
     label: "Отзывы клиентов",
-    title: "Что говорят после процедуры",
+    title: "Что говорят наши клиенты",
     note: "Из сообщений клиентов студии",
     message: "Отзыв клиента",
   },
   lv: {
     label: "Klientu atsauksmes",
-    title: "Ko saka pēc procedūras",
+    title: "Ko saka mūsu klienti",
     note: "No studijas klientu ziņām",
     message: "Klienta atsauksme",
   },
