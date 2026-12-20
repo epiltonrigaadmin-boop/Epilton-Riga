@@ -11,8 +11,8 @@ const copy = {
     message: "Отзыв клиента",
   },
   lv: {
-    label: "Klientu atsauksmes",
-    title: "Ko saka mūsu klienti",
+    label: "",
+    title: "Mūsu klientu atsauksmes",
     note: "No studijas klientu ziņām",
     message: "Klienta atsauksme",
   },
@@ -27,7 +27,7 @@ export function ProcedureReviews({ slug, lang }: { slug: string; lang: Lang }) {
   return (
     <div className="v2-wrap rv-in">
       <div className="rv-head" data-reveal>
-        <p className="v2-label">{t.label}</p>
+        {t.label ? <p className="v2-label">{t.label}</p> : null}
         <h3>{t.title}</h3>
       </div>
       <div className="rv-list" data-reveal>
