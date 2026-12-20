@@ -23,7 +23,7 @@
   font-weight: 700;
 }
 
-.pt-in {
+.v2 .pt-in {
   margin-top: 48px;
 }
 
@@ -169,7 +169,7 @@
 }
 
 @media (max-width: 760px) {
-  .pt-in {
+  .v2 .pt-in {
     margin-top: 32px;
   }
 
