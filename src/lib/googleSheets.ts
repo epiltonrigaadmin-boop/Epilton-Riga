@@ -12,7 +12,7 @@ function csvEndpoint(sheet: string) {
     process.env.NEXT_PUBLIC_GOOGLE_SHEETS_ID ||
     "1dt6-1NiNuFOPy-RZRVfrh_lYTLGpPUfkqWPFGWAMF_4";
 
-  return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(
+  return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(
     sheet,
   )}`;
 }
@@ -64,7 +64,9 @@ function parseCsv(csv: string): CsvRow[] {
   const [headers = [], ...data] = rows.filter((item) => item.some((cell) => cell.trim()));
   const keys = headers.map((header) => header.trim());
 
-  return data.map((item) =>
+  return data
+    .filter((item) => (item[0] || "").trim() !== keys[0])
+    .map((item) =>
     keys.reduce<CsvRow>((result, key, index) => {
       result[key] = (item[index] || "").trim();
       return result;
@@ -402,7 +404,6 @@ export function combineSetCategories(categories: SiteContent["priceCategories"])
   const visibleCategories = nextCategories.filter((_, index) => !removed.has(index));
 
   visibleCategories.forEach((category) => {
-    if (cleanCategoryName(category.ru) !== "vela shape лица") return;
     if (category.items.some((item) => item[0] === `${PRICE_SECTION_PREFIX}Абонементы`)) return;
 
     const subscriptionIndex = category.items.findIndex(

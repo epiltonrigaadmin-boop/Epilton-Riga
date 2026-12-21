@@ -662,9 +662,11 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                 <div className="price-row" key={`${ruName}-${duration}`}>
                   <div>
                     <h3>{lang === "ru" ? ruName : lvName}</h3>
-                    <span>
-                      <Clock size={16} /> {duration}
-                    </span>
+                    {duration ? (
+                      <span>
+                        <Clock size={16} /> {duration}
+                      </span>
+                    ) : null}
                   </div>
                   <strong>{price}</strong>
                   <a className="button tiny" href={bookingUrl || content.links.booking} target="_blank" rel="noreferrer">
