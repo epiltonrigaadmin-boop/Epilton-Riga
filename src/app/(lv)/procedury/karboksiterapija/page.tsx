@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle } from "lucide-react";
 import { BeforeAfter, RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import { ProcedureSchema } from "@/components/procedures/ProcedureSchema";
 import "@/components/procedures/landing.css";
 import { ProcedureReviews } from "@/components/procedures/Reviews";
 
@@ -66,6 +67,7 @@ export default function KarboksiterapijaPageLv() {
     <main className="v2">
       <RevealObserver />
 
+      <ProcedureSchema lang="lv" slug="karboksiterapija" />
       <LandingHeader
         lang="lv"
         slug="karboksiterapija"

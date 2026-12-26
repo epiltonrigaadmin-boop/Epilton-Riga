@@ -2,6 +2,7 @@ import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
+import { ProcedureSchema } from "./ProcedureSchema";
 import "./landing.css";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
@@ -56,6 +57,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
   return (
     <main className="v2 rf">
       <RevealObserver />
+      <ProcedureSchema lang={lang} slug={VELA_SLUG} />
       <LandingHeader lang={lang} slug={VELA_SLUG} nav={t.nav} />
 
       <section className="v2-hero2">

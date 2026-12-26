@@ -2,6 +2,7 @@ import { CalendarCheck, Check, ChevronDown, Clock, MessageCircle, ShieldAlert } 
 import type { Lang } from "@/data/fallbackContent";
 import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
+import { ProcedureSchema } from "./ProcedureSchema";
 import "./landing.css";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
@@ -71,6 +72,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
   return (
     <main className="v2 rf">
       <RevealObserver />
+      <ProcedureSchema lang={lang} slug={ALVI_SLUG} />
       <LandingHeader lang={lang} slug={ALVI_SLUG} nav={t.nav} />
 
       <section className="v2-hero2">

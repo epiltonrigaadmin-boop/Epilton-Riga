@@ -145,7 +145,7 @@ function absoluteUrl(path: string) {
 
 function buildLocalBusinessJsonLd(content: SiteContent, lang: Lang) {
   const seo = content.seo[lang];
-  const pageUrl = lang === "lv" ? `${siteUrl}/lv` : `${siteUrl}/`;
+  const pageUrl = lang === "ru" ? `${siteUrl}/ru` : `${siteUrl}/`;
   const openingHours = content.contacts.openingHours
     .split(";")
     .map((item) => item.trim())

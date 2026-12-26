@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import { RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import { ProcedureSchema } from "@/components/procedures/ProcedureSchema";
 import "@/components/procedures/landing.css";
 import "@/components/procedures/rf.css";
 import { ProcedureReviews } from "@/components/procedures/Reviews";
@@ -62,6 +63,7 @@ export default function RfLiftingPage() {
   return (
     <main className="v2 rf">
       <RevealObserver />
+      <ProcedureSchema lang="ru" slug="rf-lifting" />
       <LandingHeader
         lang="ru"
         slug="rf-lifting"
