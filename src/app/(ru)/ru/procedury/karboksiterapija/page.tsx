@@ -5,6 +5,7 @@ import { BeforeAfter, RevealObserver } from "@/components/procedures/ProcedureFx
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
 import { ProcedureSchema } from "@/components/procedures/ProcedureSchema";
 import "@/components/procedures/landing.css";
+import { ProcedureSubscriptions } from "@/components/procedures/Subscriptions";
 import { ProcedureReviews } from "@/components/procedures/Reviews";
 
 export const metadata: Metadata = pageMetadata({
@@ -129,6 +130,8 @@ export default function KarboksiterapijaPage() {
         </figure>
         </div>
       </section>
+
+      <ProcedureSubscriptions slug="karboksiterapija" lang="ru" soft />
 
       <section className="v2-sec" id="komu">
         <div className="v2-wrap v2-pain">

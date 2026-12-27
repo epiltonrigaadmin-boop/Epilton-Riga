@@ -4,6 +4,7 @@ import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
 import { ProcedureSchema } from "./ProcedureSchema";
 import "./landing.css";
+import { ProcedureSubscriptions } from "./Subscriptions";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
 
@@ -113,6 +114,8 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
           </figure>
         </div>
       </section>
+
+      <ProcedureSubscriptions slug={ALVI_SLUG} lang={lang} soft />
 
       <section className="v2-sec" id="tehnologii">
         <div className="v2-wrap">

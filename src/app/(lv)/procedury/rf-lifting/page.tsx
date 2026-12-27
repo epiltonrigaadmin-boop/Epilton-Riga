@@ -5,6 +5,7 @@ import { RevealObserver } from "@/components/procedures/ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
 import { ProcedureSchema } from "@/components/procedures/ProcedureSchema";
 import "@/components/procedures/landing.css";
+import { ProcedureSubscriptions } from "@/components/procedures/Subscriptions";
 import "@/components/procedures/rf.css";
 import { ProcedureReviews } from "@/components/procedures/Reviews";
 
@@ -127,6 +128,8 @@ export default function RfLiftingPageLv() {
           </figure>
         </div>
       </section>
+
+      <ProcedureSubscriptions slug="rf-lifting" lang="lv" soft />
 
       <section className="v2-sec">
         <div className="v2-wrap rf-intro" data-reveal>

@@ -4,6 +4,7 @@ import { RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
 import { ProcedureSchema } from "./ProcedureSchema";
 import "./landing.css";
+import { ProcedureSubscriptions } from "./Subscriptions";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
 
@@ -98,6 +99,8 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
           </figure>
         </div>
       </section>
+
+      <ProcedureSubscriptions slug={VELA_SLUG} lang={lang} soft />
 
       <section className="v2-sec" id="tehnologii">
         <div className="v2-wrap">

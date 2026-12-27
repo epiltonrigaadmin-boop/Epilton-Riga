@@ -4,6 +4,7 @@ import { BeforeAfter, RevealObserver } from "./ProcedureFx";
 import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
 import { ProcedureSchema } from "./ProcedureSchema";
 import "./landing.css";
+import { ProcedureSubscriptions } from "./Subscriptions";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
 
@@ -139,6 +140,8 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
           </figure>
         </div>
       </section>
+
+      <ProcedureSubscriptions slug={LASER_SLUG} lang={lang} />
 
       <section className="v2-sec v2-soft" id="chto-eto">
         <div className={laserMedia.process || laserMedia.processVideo ? "v2-wrap rf-device" : "v2-wrap rf-split"}>
