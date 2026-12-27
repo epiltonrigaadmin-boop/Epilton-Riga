@@ -98,7 +98,7 @@ export default function KarboksiterapijaPage() {
             внешнего вида кожи, помогает придать ей более свежий, сияющий и ухоженный вид.
           </p>
           <div className="v2-hero-actions">
-            <BookBtn>Записаться на процедуру</BookBtn>
+            <BookBtn slug="karboksiterapija" lang="ru">Записаться на процедуру</BookBtn>
             <a className="v2-ghost" href={links.whatsapp} target="_blank" rel="noreferrer">
               <MessageCircle size={18} /> WhatsApp
             </a>
@@ -278,7 +278,7 @@ export default function KarboksiterapijaPage() {
               <p className="v2-plan-text">
                 Для ухода за кожей можно выбрать одну процедуру, чтобы освежить и улучшить внешний вид кожи.
               </p>
-              <BookBtn variant="outline">Записаться на процедуру</BookBtn>
+              <BookBtn slug="karboksiterapija" lang="ru" variant="outline">Записаться на процедуру</BookBtn>
             </article>
             <article className="is-featured" data-reveal>
               <h3>Курс процедур</h3>
@@ -287,7 +287,7 @@ export default function KarboksiterapijaPage() {
                 Производитель рекомендует ориентировочно <strong>5–12 процедур</strong>, однако количество и частота
                 подбираются индивидуально, в зависимости от состояния кожи и желаемого результата.
               </p>
-              <BookBtn variant="light">Записаться на процедуру</BookBtn>
+              <BookBtn slug="karboksiterapija" lang="ru" variant="light">Записаться на процедуру</BookBtn>
             </article>
           </div>
         </div>
@@ -299,11 +299,11 @@ export default function KarboksiterapijaPage() {
             <h2>Подарите своей коже свежесть, сияние и профессиональный уход</h2>
             <p>EPIL_TON Riga · Kurzemes prospekts 15b, Rīga</p>
           </div>
-          <BookBtn variant="light">Записаться на процедуру</BookBtn>
+          <BookBtn slug="karboksiterapija" lang="ru" variant="light">Записаться на процедуру</BookBtn>
         </div>
       </section>
 
-      <LandingFooter lang="ru" />
+      <LandingFooter slug="karboksiterapija" lang="ru" />
     </main>
   );
 }

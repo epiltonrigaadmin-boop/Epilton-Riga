@@ -8,6 +8,7 @@ const copy = {
     title: "Абонементы",
     laserTitle: "Абонементы и скидки",
     book: "Записаться",
+    bookFor: "Записаться на",
     was: "вместо",
     split: (visits: string) => `Абонемент на ${visits} посещений можно разделить на два платежа.`,
     and: " и ",
@@ -16,6 +17,7 @@ const copy = {
     title: "Abonementi",
     laserTitle: "Abonementi un atlaides",
     book: "Pierakstīties",
+    bookFor: "Pierakstīties uz",
     was: "nevis",
     split: (visits: string) => `Abonementu ${visits} reizēm iespējams sadalīt divos maksājumos.`,
     and: " un ",
@@ -76,10 +78,19 @@ export async function ProcedureSubscriptions({ slug, lang, soft = false }: { slu
                     </li>
                   ))}
                 </ul>
+                {group.minutes ? (
+                  <BookBtn slug={slug} lang={lang} minutes={group.minutes}>
+                    {t.bookFor} {group.title}
+                  </BookBtn>
+                ) : null}
               </div>
             ))}
           </div>
-          <BookBtn>{t.book}</BookBtn>
+          {data.groups.some((group) => group.minutes) ? null : (
+            <BookBtn slug={slug} lang={lang}>
+              {t.book}
+            </BookBtn>
+          )}
         </div>
       </div>
     </section>

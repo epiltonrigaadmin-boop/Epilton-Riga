@@ -97,7 +97,7 @@ export default function KarboksiterapijaPageLv() {
             izskata uzlabošanu un palīdz piešķirt tai svaigāku, mirdzošāku un koptāku izskatu.
           </p>
           <div className="v2-hero-actions">
-            <BookBtn>Pierakstīties procedūrai</BookBtn>
+            <BookBtn slug="karboksiterapija" lang="lv">Pierakstīties procedūrai</BookBtn>
             <a className="v2-ghost" href={links.whatsapp} target="_blank" rel="noreferrer">
               <MessageCircle size={18} /> WhatsApp
             </a>
@@ -277,7 +277,7 @@ export default function KarboksiterapijaPageLv() {
               <p className="v2-plan-text">
                 Ādas kopšanai var izvēlēties vienu procedūru, lai atsvaidzinātu un uzlabotu ādas izskatu.
               </p>
-              <BookBtn variant="outline">Pierakstīties procedūrai</BookBtn>
+              <BookBtn slug="karboksiterapija" lang="lv" variant="outline">Pierakstīties procedūrai</BookBtn>
             </article>
             <article className="is-featured" data-reveal>
               <h3>Procedūru kurss</h3>
@@ -286,7 +286,7 @@ export default function KarboksiterapijaPageLv() {
                 Ražotājs iesaka aptuveni <strong>5–12 procedūras</strong>, taču to skaits un biežums tiek izvēlēts
                 individuāli, atkarībā no ādas stāvokļa un vēlamā rezultāta.
               </p>
-              <BookBtn variant="light">Pierakstīties procedūrai</BookBtn>
+              <BookBtn slug="karboksiterapija" lang="lv" variant="light">Pierakstīties procedūrai</BookBtn>
             </article>
           </div>
         </div>
@@ -298,11 +298,11 @@ export default function KarboksiterapijaPageLv() {
             <h2>Dāviniet savai ādai svaigumu, mirdzumu un profesionālu kopšanu</h2>
             <p>EPIL_TON Riga · Kurzemes prospekts 15b, Rīga</p>
           </div>
-          <BookBtn variant="light">Pierakstīties procedūrai</BookBtn>
+          <BookBtn slug="karboksiterapija" lang="lv" variant="light">Pierakstīties procedūrai</BookBtn>
         </div>
       </section>
 
-      <LandingFooter lang="lv" />
+      <LandingFooter slug="karboksiterapija" lang="lv" />
     </main>
   );
 }

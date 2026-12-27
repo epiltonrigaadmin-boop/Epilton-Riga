@@ -49,6 +49,10 @@
   border-color: #e3d1d7;
 }
 
+.v2 .sb-groups .v2-btn {
+  margin-top: 20px;
+}
+
 .v2 .sb-price {
   display: inline-flex;
   flex: none;

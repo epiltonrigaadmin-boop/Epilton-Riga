@@ -73,7 +73,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
             <p className="v2-hero-lead">{t.lead}</p>
             <p className="v2-hero-lead v2-hero-lead-2">{t.lead2}</p>
             <div className="v2-hero-actions">
-              <BookBtn>{t.book}</BookBtn>
+              <BookBtn slug={VELA_SLUG} lang={lang}>{t.book}</BookBtn>
               <a className="v2-ghost" href={links.whatsapp} target="_blank" rel="noreferrer">
                 <MessageCircle size={18} /> WhatsApp
               </a>
@@ -228,11 +228,11 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
             <h2>{t.finalTitle}</h2>
             <p>{t.finalText}</p>
           </div>
-          <BookBtn variant="light">{t.book}</BookBtn>
+          <BookBtn slug={VELA_SLUG} lang={lang} variant="light">{t.book}</BookBtn>
         </div>
       </section>
 
-      <LandingFooter lang={lang} />
+      <LandingFooter slug={VELA_SLUG} lang={lang} />
     </main>
   );
 }

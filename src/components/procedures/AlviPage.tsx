@@ -88,7 +88,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
             <p className="v2-hero-lead">{t.lead}</p>
             <p className="v2-hero-lead v2-hero-lead-2">{t.lead2}</p>
             <div className="v2-hero-actions">
-              <BookBtn>{t.book}</BookBtn>
+              <BookBtn slug={ALVI_SLUG} lang={lang}>{t.book}</BookBtn>
               <a className="v2-ghost" href={links.whatsapp} target="_blank" rel="noreferrer">
                 <MessageCircle size={18} /> WhatsApp
               </a>
@@ -210,7 +210,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
             <p className="am-duration">
               <Clock size={18} /> {t.duration}
             </p>
-            <BookBtn variant="outline">{t.book}</BookBtn>
+            <BookBtn slug={ALVI_SLUG} lang={lang} variant="outline">{t.book}</BookBtn>
             <figure className="v2-video am-steps-video">
               <video
                 src={`${IMG}/${alviMedia.video}.mp4`}
@@ -295,11 +295,11 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
             <h2>{t.finalTitle}</h2>
             <p>{t.finalText}</p>
           </div>
-          <BookBtn variant="light">{t.book}</BookBtn>
+          <BookBtn slug={ALVI_SLUG} lang={lang} variant="light">{t.book}</BookBtn>
         </div>
       </section>
 
-      <LandingFooter lang={lang} />
+      <LandingFooter slug={ALVI_SLUG} lang={lang} />
     </main>
   );
 }

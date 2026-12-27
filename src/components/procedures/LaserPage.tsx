@@ -114,7 +114,7 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             <p className="v2-hero-lead">{t.lead}</p>
             <p className="v2-hero-lead v2-hero-lead-2">{t.lead2}</p>
             <div className="v2-hero-actions">
-              <BookBtn>{t.book}</BookBtn>
+              <BookBtn slug={LASER_SLUG} lang={lang}>{t.book}</BookBtn>
               <a className="v2-ghost" href={links.whatsapp} target="_blank" rel="noreferrer">
                 <MessageCircle size={18} /> WhatsApp
               </a>
@@ -219,7 +219,7 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
           <div className="rf-steps-head" data-reveal>
             <p className="v2-label">{t.stepsLabel}</p>
             <h2>{t.stepsTitle}</h2>
-            <BookBtn variant="outline">{t.book}</BookBtn>
+            <BookBtn slug={LASER_SLUG} lang={lang} variant="outline">{t.book}</BookBtn>
             {laserMedia.stepsVideo ? (
               <LoopVideo name={laserMedia.stepsVideo} label={t.processAlt} className="lz-steps-video" />
             ) : null}
@@ -283,12 +283,12 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             <article data-reveal>
               <h3>{t.oneTitle}</h3>
               <p className="v2-plan-text">{t.oneText}</p>
-              <BookBtn variant="outline">{t.book}</BookBtn>
+              <BookBtn slug={LASER_SLUG} lang={lang} variant="outline">{t.book}</BookBtn>
             </article>
             <article className="is-featured" data-reveal>
               <h3>{t.courseCardTitle}</h3>
               <p className="v2-plan-text">{t.courseText}</p>
-              <BookBtn variant="light">{t.book}</BookBtn>
+              <BookBtn slug={LASER_SLUG} lang={lang} variant="light">{t.book}</BookBtn>
             </article>
           </div>
         </div>
@@ -341,11 +341,11 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             <h2>{t.finalTitle}</h2>
             <p>{t.finalText}</p>
           </div>
-          <BookBtn variant="light">{t.book}</BookBtn>
+          <BookBtn slug={LASER_SLUG} lang={lang} variant="light">{t.book}</BookBtn>
         </div>
       </section>
 
-      <LandingFooter lang={lang} />
+      <LandingFooter slug={LASER_SLUG} lang={lang} />
     </main>
   );
 }

@@ -96,7 +96,7 @@ export default function RfLiftingPageLv() {
               saistītas zonas.
             </p>
             <div className="v2-hero-actions">
-              <BookBtn>Pierakstīties procedūrai</BookBtn>
+              <BookBtn slug="rf-lifting" lang="lv">Pierakstīties procedūrai</BookBtn>
               <a className="v2-ghost" href={links.whatsapp} target="_blank" rel="noreferrer">
                 <MessageCircle size={18} /> WhatsApp
               </a>
@@ -276,7 +276,7 @@ export default function RfLiftingPageLv() {
           <div className="rf-steps-head" data-reveal>
             <p className="v2-label">Posmi</p>
             <h2>Kā notiek procedūra?</h2>
-            <BookBtn variant="outline">Pierakstīties procedūrai</BookBtn>
+            <BookBtn slug="rf-lifting" lang="lv" variant="outline">Pierakstīties procedūrai</BookBtn>
             <figure className="v2-video rf-steps-video">
               <video
                 src={`${IMG}/process.mp4`}
@@ -408,11 +408,11 @@ export default function RfLiftingPageLv() {
               Pierakstieties uz RF liftingu sejai, kaklam un dekoltē un dāviniet savai ādai profesionālu kopšanu.
             </p>
           </div>
-          <BookBtn variant="light">Pierakstīties procedūrai</BookBtn>
+          <BookBtn slug="rf-lifting" lang="lv" variant="light">Pierakstīties procedūrai</BookBtn>
         </div>
       </section>
 
-      <LandingFooter lang="lv" />
+      <LandingFooter slug="rf-lifting" lang="lv" />
     </main>
   );
 }

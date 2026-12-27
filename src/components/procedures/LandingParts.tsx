@@ -1,6 +1,7 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
 import { ProceduresMenu } from "@/components/ProceduresMenu";
+import { bookingHref } from "@/data/booking";
 import { procedureHref } from "@/data/procedures";
 
 export const links = fallbackContent.links;
@@ -22,9 +23,21 @@ const ui = {
   },
 } satisfies Record<Lang, Record<string, string>>;
 
-export function BookBtn({ children, variant = "" }: { children: React.ReactNode; variant?: string }) {
+export function BookBtn({
+  children,
+  slug,
+  lang,
+  minutes,
+  variant = "",
+}: {
+  children: React.ReactNode;
+  slug: string;
+  lang: Lang;
+  minutes?: number;
+  variant?: string;
+}) {
   return (
-    <a className={`v2-btn ${variant}`} href={links.booking} target="_blank" rel="noreferrer">
+    <a className={`v2-btn ${variant}`} href={bookingHref(slug, lang, minutes)} target="_blank" rel="noreferrer">
       {children}
       <span aria-hidden="true">
         <ArrowUpRight size={17} />
@@ -72,7 +85,7 @@ export function LandingHeader({
             </a>
           ))}
         </div>
-        <a className="v2-top-cta" href={links.booking} target="_blank" rel="noreferrer">
+        <a className="v2-top-cta" href={bookingHref(slug, lang)} target="_blank" rel="noreferrer">
           {t.book}
         </a>
       </div>
@@ -80,7 +93,7 @@ export function LandingHeader({
   );
 }
 
-export function LandingFooter({ lang = "ru" }: { lang?: Lang }) {
+export function LandingFooter({ lang = "ru", slug }: { lang?: Lang; slug: string }) {
   const t = ui[lang];
 
   return (
@@ -95,7 +108,7 @@ export function LandingFooter({ lang = "ru" }: { lang?: Lang }) {
         <a href={links.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
           <MessageCircle size={20} />
         </a>
-        <a className="v2-sticky-main" href={links.booking} target="_blank" rel="noreferrer">
+        <a className="v2-sticky-main" href={bookingHref(slug, lang)} target="_blank" rel="noreferrer">
           {t.bookProcedure}
         </a>
       </div>

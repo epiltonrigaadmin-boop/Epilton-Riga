@@ -96,7 +96,7 @@ export default function RfLiftingPage() {
               взаимосвязанные зоны.
             </p>
             <div className="v2-hero-actions">
-              <BookBtn>Записаться на процедуру</BookBtn>
+              <BookBtn slug="rf-lifting" lang="ru">Записаться на процедуру</BookBtn>
               <a className="v2-ghost" href={links.whatsapp} target="_blank" rel="noreferrer">
                 <MessageCircle size={18} /> WhatsApp
               </a>
@@ -278,7 +278,7 @@ export default function RfLiftingPage() {
           <div className="rf-steps-head" data-reveal>
             <p className="v2-label">Этапы</p>
             <h2>Как проходит процедура?</h2>
-            <BookBtn variant="outline">Записаться на процедуру</BookBtn>
+            <BookBtn slug="rf-lifting" lang="ru" variant="outline">Записаться на процедуру</BookBtn>
             <figure className="v2-video rf-steps-video">
               <video
                 src={`${IMG}/process.mp4`}
@@ -412,11 +412,11 @@ export default function RfLiftingPage() {
               Запишитесь на RF-лифтинг лица, шеи и декольте и подарите своей коже профессиональный уход.
             </p>
           </div>
-          <BookBtn variant="light">Записаться на процедуру</BookBtn>
+          <BookBtn slug="rf-lifting" lang="ru" variant="light">Записаться на процедуру</BookBtn>
         </div>
       </section>
 
-      <LandingFooter lang="ru" />
+      <LandingFooter slug="rf-lifting" lang="ru" />
     </main>
   );
 }
