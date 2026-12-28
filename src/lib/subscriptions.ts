@@ -1,8 +1,9 @@
 import type { Lang } from "@/data/fallbackContent";
+import { subscriptionHref, subscriptionMinutes } from "@/data/booking";
 import { loadGoogleSheetsContent } from "@/lib/googleSheets";
 
-export type SubscriptionRow = { label: string; price: string; was?: string };
-export type SubscriptionGroup = { title?: string; minutes?: number; rows: SubscriptionRow[] };
+export type SubscriptionRow = { label: string; price: string; was?: string; href?: string };
+export type SubscriptionGroup = { title?: string; rows: SubscriptionRow[] };
 export type Subscriptions = { groups: SubscriptionGroup[]; visits: number[] };
 
 const categories: Record<string, string> = {
@@ -43,6 +44,12 @@ export async function loadSubscriptions(slug: string, lang: Lang): Promise<Subsc
     if (!single.has(item.duration)) single.set(item.duration, price);
   });
 
+  const toMinutes = (duration: string) => {
+    const amount = Number(duration.match(/\d+/)?.[0] || 0);
+    return /h/.test(duration) ? amount * 60 : amount;
+  };
+  const bookableMinutes = subscriptionMinutes(slug);
+
   const visits = new Set<number>();
   const groups = new Map<string, SubscriptionRow[]>();
   items.forEach((item) => {
@@ -50,27 +57,25 @@ export async function loadSubscriptions(slug: string, lang: Lang): Promise<Subsc
     if (price === null || !isSubscription(item.ru)) return;
 
     const count = Number(item.ru.match(/\d+/)?.[0] || 0);
+    const href = subscriptionHref(slug, lang, count);
+    if (!href || (bookableMinutes && toMinutes(item.duration) !== bookableMinutes)) return;
+
     const full = (single.get(item.duration) || 0) * count;
     const label = stripBrackets(item[lang].replace(/^[^:]+:\s*/, ""));
     const rows = groups.get(item.duration) || [];
 
-    rows.push({ label, price: `${price} €`, was: full > price ? `${full} €` : undefined });
+    rows.push({ label, price: `${price} €`, was: full > price ? `${full} €` : undefined, href });
     groups.set(item.duration, rows);
     visits.add(count);
   });
   if (!groups.size) return null;
 
-  const toMinutes = (duration: string) => {
-    const amount = Number(duration.match(/\d+/)?.[0] || 0);
-    return /h/.test(duration) ? amount * 60 : amount;
-  };
   const durationTitle = (duration: string) =>
     lang === "ru" ? duration.replace("min", "мин").replace(/\bh\b/, "ч") : duration;
 
   return {
     groups: Array.from(groups, ([duration, rows]) => ({
-      title: groups.size > 1 ? durationTitle(duration) : undefined,
-      minutes: groups.size > 1 ? toMinutes(duration) : undefined,
+      title: bookableMinutes ? durationTitle(duration) : undefined,
       rows,
     })),
     visits: Array.from(visits),

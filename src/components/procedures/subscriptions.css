@@ -35,7 +35,7 @@
 
 .v2 .sb-list li {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 14px 0;
@@ -49,8 +49,31 @@
   border-color: #e3d1d7;
 }
 
-.v2 .sb-groups .v2-btn {
-  margin-top: 20px;
+.v2 .sb-list li > span:first-child {
+  flex: 1;
+}
+
+.v2 .sb-book {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d9b5c0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--rose-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.v2 .sb-book:hover {
+  border-color: var(--rose-ink);
+  background: #fbeef2;
 }
 
 .v2 .sb-price {
@@ -79,6 +102,23 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+@media (max-width: 560px) {
+  .v2 .sb-list li {
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .v2 .sb-book {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .v2 .sb-book span {
+    display: none;
+  }
 }
 
 @media (max-width: 900px) {

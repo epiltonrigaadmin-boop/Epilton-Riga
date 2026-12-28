@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { loadSubscriptions } from "@/lib/subscriptions";
 import { BookBtn } from "./LandingParts";
@@ -8,7 +9,6 @@ const copy = {
     title: "Абонементы",
     laserTitle: "Абонементы и скидки",
     book: "Записаться",
-    bookFor: "Записаться на",
     was: "вместо",
     split: (visits: string) => `Абонемент на ${visits} посещений можно разделить на два платежа.`,
     and: " и ",
@@ -17,7 +17,6 @@ const copy = {
     title: "Abonementi",
     laserTitle: "Abonementi un atlaides",
     book: "Pierakstīties",
-    bookFor: "Pierakstīties uz",
     was: "nevis",
     split: (visits: string) => `Abonementu ${visits} reizēm iespējams sadalīt divos maksājumos.`,
     and: " un ",
@@ -75,18 +74,25 @@ export async function ProcedureSubscriptions({ slug, lang, soft = false }: { slu
                         ) : null}
                         <strong>{row.price}</strong>
                       </span>
+                      {row.href ? (
+                        <a
+                          className="sb-book"
+                          href={row.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${t.book}: ${row.label}, ${row.price}`}
+                        >
+                          <span>{t.book}</span>
+                          <ArrowUpRight size={16} aria-hidden="true" />
+                        </a>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
-                {group.minutes ? (
-                  <BookBtn slug={slug} lang={lang} minutes={group.minutes}>
-                    {t.bookFor} {group.title}
-                  </BookBtn>
-                ) : null}
               </div>
             ))}
           </div>
-          {data.groups.some((group) => group.minutes) ? null : (
+          {data.groups.some((group) => group.rows.some((row) => row.href)) ? null : (
             <BookBtn slug={slug} lang={lang}>
               {t.book}
             </BookBtn>

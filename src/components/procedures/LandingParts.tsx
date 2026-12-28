@@ -27,17 +27,15 @@ export function BookBtn({
   children,
   slug,
   lang,
-  minutes,
   variant = "",
 }: {
   children: React.ReactNode;
   slug: string;
   lang: Lang;
-  minutes?: number;
   variant?: string;
 }) {
   return (
-    <a className={`v2-btn ${variant}`} href={bookingHref(slug, lang, minutes)} target="_blank" rel="noreferrer">
+    <a className={`v2-btn ${variant}`} href={bookingHref(slug, lang)} target="_blank" rel="noreferrer">
       {children}
       <span aria-hidden="true">
         <ArrowUpRight size={17} />
