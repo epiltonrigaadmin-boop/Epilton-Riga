@@ -17,5 +17,12 @@ export const procedures: ProcedureLink[] = [
   { slug: "lazerepilacija", ru: "Лазерная эпиляция", lv: "Lāzerepilācija" },
 ];
 
+export const serviceProcedures: Record<string, string> = {
+  laser: "lazerepilacija",
+  alvi_prague: "alvi-prague-3-v-1",
+  vela_body: "velashape-v-nine",
+  vela_face: "rf-lifting",
+};
+
 export const procedureHref = (slug: string, lang: "ru" | "lv" = "ru") =>
   lang === "ru" ? `/ru/procedury/${slug}` : `/procedury/${slug}`;

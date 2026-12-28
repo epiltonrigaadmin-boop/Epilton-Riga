@@ -620,6 +620,34 @@ h1 {
   padding: 24px;
 }
 
+.service-more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 0;
+  color: var(--rose-dark);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.service-more svg {
+  transition: transform 160ms ease;
+}
+
+.service-more:hover svg {
+  transform: translateX(3px);
+}
+
+.service-more-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .card-foot {
   justify-content: space-between;
   gap: 12px;

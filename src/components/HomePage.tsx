@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { IconCalendarCheck, IconHomeHeart, IconSparkles, IconUserCheck } from "@tabler/icons-react";
 import {
+  ArrowRight,
   ChevronDown,
   Clock,
   Instagram,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
 import { ProceduresMenu, ProceduresMobileList } from "@/components/ProceduresMenu";
+import { procedureHref, serviceProcedures } from "@/data/procedures";
 import { combineSetCategories, loadGoogleSheetsContent, type SiteContent } from "@/lib/googleSheets";
 import type { CSSProperties, MouseEvent } from "react";
 
@@ -583,6 +585,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
           <div className="service-grid">
             {content.services.map((service, index) => {
               const item = localized(service, lang) as { title: string; description: string; price: string };
+              const procedureSlug = serviceProcedures[service.id];
               return (
                 <article className={`service-card service-card-${index + 1} service-card-${service.id}`} key={item.title}>
                   <div className="service-image">
@@ -591,6 +594,13 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                   <div className="service-body">
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
+                    {procedureSlug ? (
+                      <a className="service-more" href={procedureHref(procedureSlug, lang)}>
+                        {lang === "ru" ? "Подробнее" : "Uzzināt vairāk"}
+                        <span className="service-more-title">: {item.title}</span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </a>
+                    ) : null}
                     <div className="card-foot">
                       <strong>{item.price}</strong>
                       <a href="#prices" onClick={(event) => handleServicePriceClick(event, service.id)}>
