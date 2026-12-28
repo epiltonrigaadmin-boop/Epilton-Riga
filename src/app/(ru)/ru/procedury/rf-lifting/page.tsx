@@ -8,6 +8,7 @@ import "@/components/procedures/landing.css";
 import { ProcedureSubscriptions } from "@/components/procedures/Subscriptions";
 import "@/components/procedures/rf.css";
 import { ProcedureReviews } from "@/components/procedures/Reviews";
+import { RfVacuum } from "@/components/procedures/RfVacuum";
 
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
@@ -271,6 +272,7 @@ export default function RfLiftingPage() {
             </p>
           </div>
         </div>
+        <RfVacuum lang="ru" />
       </section>
 
       <section className="v2-sec" id="etapy">

@@ -21,6 +21,10 @@ const services: Record<string, Services> = {
     main: "24249105",
     subscriptions: { 3: "24555143", 6: "24555207" },
   },
+  "rf-vakuums": {
+    main: "22651173",
+    subscriptions: {},
+  },
   karboksiterapija: {
     main: "23585049",
     subscriptions: { 3: "24556209", 6: "24556368" },

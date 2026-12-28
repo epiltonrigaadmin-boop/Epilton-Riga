@@ -267,7 +267,7 @@ export const fallbackContent = {
         ["Грудь, ареолы", "Krūtis, areoli", "20 EUR", "20 min"],
         ["Спина, поясница", "Mugura, josta", "30 EUR", "15 min"],
         ["Линия живота", "Vēdera līnija", "10 EUR", "10 min"],
-        ["Живот", "Vēders", "35 EUR", "15 min"],
+        ["Живот", "Vēders", "30 EUR", "15 min"],
         ["Абонемент на 3 процедуры для одной зоны", "Abonements 3 procedūrām vienai zonai", "−20%", ""],
       ],
     },
