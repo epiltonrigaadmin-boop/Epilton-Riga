@@ -12,7 +12,7 @@ import { ProcedureReviews } from "@/components/procedures/Reviews";
 export const metadata: Metadata = pageMetadata({
   lang: "lv",
   path: "procedury/rf-lifting",
-  title: "RF liftings sejai, kaklam un dekoltē | EPIL_TON Rīga",
+  title: "RF liftings Rīgā — radiofrekvences sejas liftings | EPIL_TON",
   description:
     "RF liftings sejai, kaklam un dekoltē EPIL_TON Rīga: aparātprocedūra ar Alvi Prague PX-7000 ādas elastības un kvalitātes uzlabošanai. Kurzemes prospekts 15b.",
   image: "/images/og/rf-lifting.jpg",

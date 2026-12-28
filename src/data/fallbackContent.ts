@@ -22,14 +22,14 @@ export const fallbackContent = {
   } satisfies Record<Lang, string[]>,
   seo: {
     ru: {
-      title: "EPIL_TON — лазерная эпиляция, массаж и ваксинг в Риге",
+      title: "EPIL_TON — лазерная эпиляция, RF-лифтинг и массаж в Риге",
       description:
-        "Студия EPIL_TON предлагает лазерную эпиляцию, массаж, Vela Shape и ваксинг по адресу Kurzemes prospekts 15b, Riga.",
+        "Студия EPIL_TON предлагает лазерную эпиляцию, RF-лифтинг, массаж и Vela Shape по адресу Kurzemes prospekts 15b, Riga.",
     },
     lv: {
-      title: "EPIL_TON — lāzerepilācija, masāža un vaksācija Rīgā",
+      title: "EPIL_TON — lāzerepilācija, RF liftings un masāža Rīgā",
       description:
-        "EPIL_TON studija piedāvā lāzerepilāciju, masāžu, Vela Shape un vaksāciju adresē Kurzemes prospekts 15b, Riga.",
+        "EPIL_TON studija piedāvā lāzerepilāciju, RF liftingu, masāžu un Vela Shape adresē Kurzemes prospekts 15b, Riga.",
     },
   },
   hero: {
@@ -143,13 +143,13 @@ export const fallbackContent = {
         title: "Аппаратный массаж Alvi Prague 3 в 1",
         description:
           "Комплексная аппаратная процедура, сочетающая кавитацию, RF-лифтинг и вакуумный массаж для коррекции контуров тела, повышения тонуса кожи и уменьшения проявлений целлюлита.",
-        price: "от 25 €",
+        price: "от 35 €",
       },
       lv: {
         title: "Alvi Prague aparātmasāža 3 vienā",
         description:
           "Kompleksa aparātprocedūra, kas apvieno kavitāciju, RF liftingu un vakuuma masāžu.",
-        price: "no 25 €",
+        price: "no 35 €",
       },
     },
     {
@@ -160,12 +160,12 @@ export const fallbackContent = {
       ru: {
         title: "Вела шейп - тело",
         description: "Аппаратная процедура для коррекции тела и тонуса кожи.",
-        price: "от 25 €",
+        price: "от 35 €",
       },
       lv: {
         title: "Vela Shape ķermenim",
         description: "Aparātprocedūra ķermeņa korekcijai un ādas tonusam.",
-        price: "no 25 €",
+        price: "no 35 €",
       },
     },
     {
@@ -275,13 +275,8 @@ export const fallbackContent = {
       ru: "Массаж Vela Shape 5 in 1",
       lv: "Masāža Vela Shape 5 in 1",
       items: [
-        ["Процедура на 1-2 зоны тела, ознакомительная", "1-2 ķermeņa zonu procedūra, iepazīšanās procedūra", "25 EUR", "30 min"],
-        ["Одно посещение (30 мин)", "Viens apmeklējums (30 min)", "30 EUR", "30 min"],
         ["Все тело, ознакомительная процедура", "Viss ķermenis, iepazīšanās procedūra", "35 EUR", "1 h"],
         ["Одно посещение (60 мин)", "Viens apmeklējums (60 min)", "45 EUR", "1 h"],
-        ["Абонемент: 3 посещения (30 мин)", "Abonements: 3 apmeklējumi (30 min)", "84 EUR", "30 min"],
-        ["Абонемент: 6 посещений (30 мин)", "Abonements: 6 apmeklējumi (30 min)", "162 EUR", "30 min"],
-        ["Абонемент: 10 посещений (30 мин)", "Abonements: 10 apmeklējumi (30 min)", "250 EUR", "30 min"],
         ["Абонемент: 3 посещения (60 мин)", "Abonements: 3 apmeklējumi (60 min)", "129 EUR", "1 h"],
         ["Абонемент: 6 посещений (60 мин)", "Abonements: 6 apmeklējumi (60 min)", "240 EUR", "1 h"],
         ["Абонемент: 10 посещений (60 мин)", "Abonements: 10 apmeklējumi (60 min)", "380 EUR", "1 h"],
@@ -313,13 +308,8 @@ export const fallbackContent = {
       ru: "Alvi Prague 3 в 1",
       lv: "Alvi Prague aparātmasāža 3 in 1",
       items: [
-        ["Процедура на 1-2 зоны тела, ознакомительная", "1-2 ķermeņa zonu procedūra, iepazīšanās procedūra", "25 EUR", "30 min"],
-        ["Одно посещение (30 мин)", "Viens apmeklējums (30 min)", "30 EUR", "30 min"],
         ["Все тело, ознакомительная процедура", "Viss ķermenis, iepazīšanās procedūra", "35 EUR", "1 h"],
         ["Одно посещение (60 мин)", "Viens apmeklējums (60 min)", "45 EUR", "1 h"],
-        ["Абонемент: 3 посещения (30 мин)", "Abonements: 3 apmeklējumi (30 min)", "84 EUR", "30 min"],
-        ["Абонемент: 6 посещений (30 мин)", "Abonements: 6 apmeklējumi (30 min)", "162 EUR", "30 min"],
-        ["Абонемент: 10 посещений (30 мин)", "Abonements: 10 apmeklējumi (30 min)", "250 EUR", "30 min"],
         ["Абонемент: 3 посещения (60 мин)", "Abonements: 3 apmeklējumi (60 min)", "129 EUR", "1 h"],
         ["Абонемент: 6 посещений (60 мин)", "Abonements: 6 apmeklējumi (60 min)", "240 EUR", "1 h"],
         ["Абонемент: 10 посещений (60 мин)", "Abonements: 10 apmeklējumi (60 min)", "380 EUR", "1 h"],
