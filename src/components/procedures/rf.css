@@ -443,7 +443,8 @@
 .rf-vacuum {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
+  grid-template-rows: auto auto 1fr;
+  gap: 28px 64px;
   align-items: start;
   margin-top: 64px;
 }
@@ -457,6 +458,24 @@
 
 .rf-vacuum h2 {
   font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.rf-vacuum-media {
+  display: grid;
+  grid-row: 2 / span 2;
+  grid-column: 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rf-vacuum-media > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 14;
+  border-radius: 14px;
+  background: #f3e9ec;
+  object-fit: cover;
 }
 
 .rf-vacuum .v2-btn {
@@ -528,7 +547,15 @@
 @media (max-width: 1020px) {
   .rf-vacuum {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
     gap: 28px;
     margin-top: 44px;
+  }
+
+  .rf-vacuum-media {
+    grid-row: auto;
+    grid-column: auto;
+    max-width: 560px;
+    gap: 10px;
   }
 }

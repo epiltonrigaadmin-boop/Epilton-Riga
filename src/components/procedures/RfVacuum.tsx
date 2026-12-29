@@ -1,6 +1,9 @@
 import { Check, ChevronDown } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { BookBtn } from "./LandingParts";
+import { optimizedPhoto, Photo } from "./Photo";
+
+const IMG = "/procedury/rf-lifting";
 
 const copy = {
   ru: {
@@ -8,6 +11,8 @@ const copy = {
     lead: "Помимо классического RF-лифтинга на аппарате Alvi Prague PX-7000, у нас доступен RF-лифтинг лица, шеи и декольте с вакуумным воздействием на аппарате VelaShape V9.",
     text: "Особенность этой методики заключается в сочетании радиочастотной энергии и вакуумной стимуляции тканей. Два вида воздействия дополняют друг друга, позволяя работать не только с упругостью кожи, но и с её общим тонусом и внешним качеством.",
     book: "Записаться на RF с вакуумом",
+    video: "Видео процедуры RF-лифтинга лица с вакуумом",
+    photo: "Насадки аппарата VelaShape для RF-лифтинга с вакуумом",
     howTitle: "Как действуют RF и вакуум?",
     how: [
       "Радиочастотное воздействие (RF) обеспечивает контролируемый прогрев тканей, воздействует на коллагеновые структуры дермы и способствует процессам их последующего ремоделирования. Это направление работы с плотностью, эластичностью и упругостью кожи.",
@@ -36,6 +41,8 @@ const copy = {
     lead: "Papildus klasiskajam RF liftingam ar aparātu Alvi Prague PX-7000 pie mums ir pieejams RF liftings sejai, kaklam un dekoltē ar vakuuma iedarbību, izmantojot aparātu VelaShape V9.",
     text: "Šīs metodes īpatnība ir radiofrekvences enerģijas un audu vakuuma stimulācijas apvienojums. Abi iedarbības veidi papildina viens otru, ļaujot strādāt ne tikai ar ādas tvirtumu, bet arī ar tās kopējo tonusu un vizuālo kvalitāti.",
     book: "Pierakstīties uz RF ar vakuumu",
+    video: "Video: sejas RF liftinga procedūra ar vakuumu",
+    photo: "VelaShape aparāta uzgaļi RF liftingam ar vakuumu",
     howTitle: "Kā iedarbojas RF un vakuums?",
     how: [
       "Radiofrekvences iedarbība (RF) nodrošina kontrolētu audu sasildīšanu, iedarbojas uz dermas kolagēna struktūrām un veicina to turpmākās remodelācijas procesus. Tas ir darbs ar ādas blīvumu, elastību un tvirtumu.",
@@ -73,6 +80,27 @@ export function RfVacuum({ lang }: { lang: Lang }) {
         <BookBtn slug="rf-vakuums" lang={lang} variant="outline">
           {t.book}
         </BookBtn>
+      </div>
+      <div className="rf-vacuum-media" data-reveal>
+        <video
+          src={`${IMG}/vacuum.mp4`}
+          poster={optimizedPhoto(`${IMG}/vacuum-poster.jpg`, 640)}
+          width={576}
+          height={1024}
+          data-autoplay
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={t.video}
+        />
+        <Photo
+          src={`${IMG}/vacuum-device.jpg`}
+          alt={t.photo}
+          width={900}
+          height={1400}
+          sizes="(max-width: 1020px) 46vw, 280px"
+        />
       </div>
       <div className="rf-more" data-reveal>
         <details>
