@@ -102,6 +102,56 @@ export const fallbackContent = {
   },
   services: [
     {
+      id: "alvi_prague",
+      icon: "waves",
+      image_url:
+        "/images/services/alvi-prague.webp",
+      ru: {
+        title: "Аппаратный массаж Alvi Prague 3 в 1",
+        description:
+          "Комплексная аппаратная процедура, сочетающая кавитацию, RF-лифтинг и вакуумный массаж для коррекции контуров тела, повышения тонуса кожи и уменьшения проявлений целлюлита.",
+        price: "от 35 €",
+      },
+      lv: {
+        title: "Alvi Prague aparātmasāža 3 vienā",
+        description:
+          "Kompleksa aparātprocedūra, kas apvieno kavitāciju, RF liftingu un vakuuma masāžu.",
+        price: "no 35 €",
+      },
+    },
+    {
+      id: "vela_body",
+      icon: "waves",
+      image_url:
+        "/images/services/vela-body.webp",
+      ru: {
+        title: "VelaShape V-NINE для тела",
+        description: "Аппаратная процедура для коррекции тела и тонуса кожи.",
+        price: "от 35 €",
+      },
+      lv: {
+        title: "VelaShape V-NINE ķermenim",
+        description: "Aparātprocedūra ķermeņa korekcijai un ādas tonusam.",
+        price: "no 35 €",
+      },
+    },
+    {
+      id: "vela_face",
+      icon: "waves",
+      image_url:
+        "/images/services/vela-face-treatment.jpeg",
+      ru: {
+        title: "Вела шейп - лицо",
+        description: "RF-лифтинг и вакуумная процедура для зоны лица, шеи и декольте.",
+        price: "от 40 €",
+      },
+      lv: {
+        title: "Vela Shape sejai",
+        description: "RF liftings un vakuuma procedūra sejas, kakla un dekoltē zonai.",
+        price: "no 40 €",
+      },
+    },
+    {
       id: "laser",
       icon: "sparkles",
       image_url:
@@ -135,37 +185,19 @@ export const fallbackContent = {
       },
     },
     {
-      id: "alvi_prague",
-      icon: "waves",
+      id: "sets",
+      icon: "badge",
       image_url:
-        "/images/services/alvi-prague.webp",
+        "/images/services/sets.webp",
       ru: {
-        title: "Аппаратный массаж Alvi Prague 3 в 1",
-        description:
-          "Комплексная аппаратная процедура, сочетающая кавитацию, RF-лифтинг и вакуумный массаж для коррекции контуров тела, повышения тонуса кожи и уменьшения проявлений целлюлита.",
-        price: "от 35 €",
+        title: "Выгодные комплекты",
+        description: "Специальные наборы процедур по приятной цене и с экономией.",
+        price: "Выгодно",
       },
       lv: {
-        title: "Alvi Prague aparātmasāža 3 vienā",
-        description:
-          "Kompleksa aparātprocedūra, kas apvieno kavitāciju, RF liftingu un vakuuma masāžu.",
-        price: "no 35 €",
-      },
-    },
-    {
-      id: "vela_body",
-      icon: "waves",
-      image_url:
-        "/images/services/vela-body.webp",
-      ru: {
-        title: "Вела шейп - тело",
-        description: "Аппаратная процедура для коррекции тела и тонуса кожи.",
-        price: "от 35 €",
-      },
-      lv: {
-        title: "Vela Shape ķermenim",
-        description: "Aparātprocedūra ķermeņa korekcijai un ādas tonusam.",
-        price: "no 35 €",
+        title: "Izdevīgi komplekti",
+        description: "Īpaši procedūru komplekti par izdevīgu cenu.",
+        price: "Izdevīgi",
       },
     },
     {
@@ -182,38 +214,6 @@ export const fallbackContent = {
         title: "Vaksācija",
         description: "Ātrs un precīzs matiņu noņemšanas veids ar ilgstošu rezultātu.",
         price: "no 5 €",
-      },
-    },
-    {
-      id: "vela_face",
-      icon: "waves",
-      image_url:
-        "/images/services/vela-face-treatment.jpeg",
-      ru: {
-        title: "Вела шейп - лицо",
-        description: "RF-лифтинг и вакуумная процедура для зоны лица, шеи и декольте.",
-        price: "от 40 €",
-      },
-      lv: {
-        title: "Vela Shape sejai",
-        description: "RF liftings un vakuuma procedūra sejas, kakla un dekoltē zonai.",
-        price: "no 40 €",
-      },
-    },
-    {
-      id: "sets",
-      icon: "badge",
-      image_url:
-        "/images/services/sets.webp",
-      ru: {
-        title: "Выгодные комплекты",
-        description: "Специальные наборы процедур по приятной цене и с экономией.",
-        price: "Выгодно",
-      },
-      lv: {
-        title: "Izdevīgi komplekti",
-        description: "Īpaši procedūru komplekti par izdevīgu cenu.",
-        price: "Izdevīgi",
       },
     },
   ],

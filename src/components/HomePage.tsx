@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
 import { ProceduresMenu, ProceduresMobileList } from "@/components/ProceduresMenu";
-import { procedureHref, serviceProcedures } from "@/data/procedures";
+import { procedureHref, procedures, serviceProcedures } from "@/data/procedures";
 import { combineSetCategories, loadGoogleSheetsContent, type SiteContent } from "@/lib/googleSheets";
 import type { CSSProperties, MouseEvent } from "react";
 
@@ -503,8 +503,8 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
             <h2>{hero.subtitle}</h2>
             <p className="hero-description">{hero.description}</p>
             <div className="tag-row">
-              {hero.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
+              {procedures.map((procedure) => (
+                <span key={procedure.slug}>{procedure[lang]}</span>
               ))}
             </div>
             <div className="hero-meta">
