@@ -620,6 +620,61 @@ h1 {
   padding: 24px;
 }
 
+.sets-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 22px;
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.sets-line p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.sets-line strong {
+  font-size: 17px;
+}
+
+.sets-line span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.sets-line div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.sets-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  color: var(--rose-dark);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .sets-line {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .sets-line div {
+    flex-direction: column;
+  }
+}
+
 .service-more {
   display: inline-flex;
   align-items: center;

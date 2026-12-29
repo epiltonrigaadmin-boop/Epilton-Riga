@@ -59,3 +59,19 @@ export function fullPrice(item: PriceItem, category: PriceCategory, categories: 
   const full = isSubscription(item[0]) ? subscriptionFullPrice(item, category) : setFullPrice(item, categories);
   return full !== null && full > price ? `${full} EUR` : null;
 }
+
+export function priceSets(categories: readonly PriceCategory[]) {
+  const sets = categories.flatMap((category, index) => {
+    const start = category.items.findIndex(([ru]) => ru === "__section__:Комплекты");
+    if (start < 0) return [];
+
+    const items = category.items.slice(start + 1).filter(([ru, , price]) => ru.includes("+") && euros(price) !== null);
+    if (!items.length) return [];
+
+    const prices = items.map(([, , price]) => euros(price) || 0);
+    const savings = items.map((item, i) => (euros(fullPrice(item, category, categories) || "") || prices[i]) - prices[i]);
+    return [{ index, ru: category.ru, lv: category.lv, from: Math.min(...prices), saving: Math.max(...savings) }];
+  });
+
+  return { sets, saving: Math.max(0, ...sets.map((set) => set.saving)) };
+}

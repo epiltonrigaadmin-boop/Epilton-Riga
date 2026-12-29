@@ -152,6 +152,22 @@ export const fallbackContent = {
       },
     },
     {
+      id: "karboksiterapija",
+      icon: "sparkles",
+      image_url:
+        "/images/services/karboksiterapija.webp",
+      ru: {
+        title: "Карбокситерапия",
+        description: "Неинвазивная процедура для лица без инъекций: кожа выглядит более свежей, сияющей и ухоженной.",
+        price: "от 50 €",
+      },
+      lv: {
+        title: "Karboksiterapija",
+        description: "Neinvazīva procedūra sejai bez injekcijām: āda izskatās svaigāka, mirdzošāka un koptāka.",
+        price: "no 50 €",
+      },
+    },
+    {
       id: "laser",
       icon: "sparkles",
       image_url:
@@ -182,22 +198,6 @@ export const fallbackContent = {
         title: "Klasiskā masāža",
         description: "Klasiskas procedūras sejai, mugurai un visam ķermenim.",
         price: "no 25 €",
-      },
-    },
-    {
-      id: "sets",
-      icon: "badge",
-      image_url:
-        "/images/services/sets.webp",
-      ru: {
-        title: "Выгодные комплекты",
-        description: "Специальные наборы процедур по приятной цене и с экономией.",
-        price: "Выгодно",
-      },
-      lv: {
-        title: "Izdevīgi komplekti",
-        description: "Īpaši procedūru komplekti par izdevīgu cenu.",
-        price: "Izdevīgi",
       },
     },
     {

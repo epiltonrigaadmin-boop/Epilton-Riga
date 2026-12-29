@@ -22,6 +22,7 @@ export const serviceProcedures: Record<string, string> = {
   alvi_prague: "alvi-prague-3-v-1",
   vela_body: "velashape-v-nine",
   vela_face: "rf-lifting",
+  karboksiterapija: "karboksiterapija",
 };
 
 export const procedureHref = (slug: string, lang: "ru" | "lv" = "ru") =>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { IconCalendarCheck, IconHomeHeart, IconSparkles, IconUserCheck } from "@tabler/icons-react";
 import {
   ArrowRight,
@@ -18,7 +19,7 @@ import {
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
 import { ProceduresMenu, ProceduresMobileList } from "@/components/ProceduresMenu";
 import { procedureHref, procedures, serviceProcedures } from "@/data/procedures";
-import { fullPrice } from "@/lib/fullPrice";
+import { fullPrice, priceSets } from "@/lib/fullPrice";
 import { combineSetCategories, loadGoogleSheetsContent, type SiteContent } from "@/lib/googleSheets";
 import type { CSSProperties, MouseEvent } from "react";
 
@@ -63,6 +64,8 @@ function priceCategoryMatchesService(serviceId: string, category: SiteContent["p
       return (title.includes("массаж") || title.includes("masāž")) && !title.includes("vela") && !title.includes("alvi");
     case "waxing":
       return title.includes("вакс") || title.includes("vaks");
+    case "karboksiterapija":
+      return title.includes("карбокси") || title.includes("karboksi");
     case "vela_face":
       return title.includes("vela") && (title.includes("лиц") || title.includes("sej") || title.includes("face"));
     case "sets":
@@ -274,6 +277,16 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
     }
 
     handleAnchorClick(event, "#prices");
+  };
+
+  const { sets, saving: setsSaving } = priceSets(content.priceCategories);
+
+  const handleSetsClick = (event: MouseEvent<HTMLAnchorElement>, priceIndex: number) => {
+    flushSync(() => {
+      setActivePrice(priceIndex);
+      setPriceMenuOpen(false);
+    });
+    handleAnchorClick(event, "#komplekti");
   };
 
   useEffect(() => {
@@ -613,6 +626,28 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
               );
             })}
           </div>
+          {sets.length ? (
+            <div className="sets-line">
+              <p>
+                <strong>{lang === "ru" ? "В комплекте выгоднее" : "Komplektā izdevīgāk"}</strong>
+                {setsSaving > 0 ? (
+                  <span>
+                    {lang === "ru"
+                      ? `Несколько процедур вместе, экономия до ${setsSaving} €`
+                      : `Vairākas procedūras kopā, ietaupījums līdz ${setsSaving} €`}
+                  </span>
+                ) : null}
+              </p>
+              <div>
+                {sets.map((set) => (
+                  <a key={set.ru} href="#prices" onClick={(event) => handleSetsClick(event, set.index)}>
+                    {set[lang]} {lang === "ru" ? "от" : "no"} {set.from} €
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -663,7 +698,11 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                 const isSection = ruName.startsWith("__section__:");
                 if (isSection) {
                   return (
-                    <div className="price-subheading" key={`${ruName}-${lvName}`}>
+                    <div
+                      className="price-subheading"
+                      id={ruName === "__section__:Комплекты" ? "komplekti" : undefined}
+                      key={`${ruName}-${lvName}`}
+                    >
                       {lang === "ru" ? ruName.replace("__section__:", "") : lvName.replace("__section__:", "")}
                     </div>
                   );
