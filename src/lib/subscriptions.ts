@@ -1,6 +1,6 @@
 import type { Lang } from "@/data/fallbackContent";
 import { subscriptionHref, subscriptionMinutes } from "@/data/booking";
-import { euros, isSubscription } from "@/lib/fullPrice";
+import { euros, fullPrice, isSubscription } from "@/lib/fullPrice";
 import { loadGoogleSheetsContent } from "@/lib/googleSheets";
 
 export type SubscriptionRow = { label: string; price: string; was?: string; href?: string };
@@ -16,6 +16,26 @@ const categories: Record<string, string> = {
 };
 
 const stripBrackets = (value: string) => value.replace(/\s*\([^)]*\)\s*$/, "").trim();
+
+export async function loadPriceRows(slug: string, lang: Lang): Promise<{ single: SubscriptionRow[]; sets: SubscriptionRow[] }> {
+  const content = await loadGoogleSheetsContent();
+  const category = content.priceCategories.find((item) => item.ru.trim().toLowerCase() === categories[slug]);
+  const rows = { single: [] as SubscriptionRow[], sets: [] as SubscriptionRow[] };
+
+  category?.items.forEach((item) => {
+    const price = euros(item[2]);
+    if (price === null || isSubscription(item[0])) return;
+
+    const was = fullPrice(item, category, content.priceCategories);
+    rows[item[0].includes("+") ? "sets" : "single"].push({
+      label: lang === "ru" ? item[0] : item[1],
+      price: `${price} €`,
+      was: was ? was.replace("EUR", "€") : undefined,
+    });
+  });
+
+  return rows;
+}
 
 export async function loadSubscriptions(slug: string, lang: Lang): Promise<Subscriptions | null> {
   const content = await loadGoogleSheetsContent();

@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
-import { loadSubscriptions } from "@/lib/subscriptions";
+import { loadPriceRows, loadSubscriptions } from "@/lib/subscriptions";
 import { BookBtn } from "./LandingParts";
 import "./subscriptions.css";
 
@@ -10,6 +10,9 @@ const copy = {
     laserTitle: "Абонементы и скидки",
     book: "Записаться",
     was: "вместо",
+    zonesTitle: "Цены лазерной эпиляции по зонам",
+    zones: "Зоны",
+    sets: "Комплекты",
     split: (visits: string) => `Абонемент на ${visits} посещений можно разделить на два платежа.`,
     and: " и ",
   },
@@ -18,6 +21,9 @@ const copy = {
     laserTitle: "Abonementi un atlaides",
     book: "Pierakstīties",
     was: "nevis",
+    zonesTitle: "Lāzerepilācijas cenas pa zonām",
+    zones: "Zonas",
+    sets: "Komplekti",
     split: (visits: string) => `Abonementu ${visits} reizēm iespējams sadalīt divos maksājumos.`,
     and: " un ",
   },
@@ -46,6 +52,7 @@ export async function ProcedureSubscriptions({ slug, lang, soft = false }: { slu
   if (!data) return null;
 
   const t = copy[lang];
+  const prices = slug === "lazerepilacija" ? await loadPriceRows(slug, lang) : null;
   const splitVisits = data.visits.filter((count) => count >= 6);
 
   return (
@@ -97,6 +104,42 @@ export async function ProcedureSubscriptions({ slug, lang, soft = false }: { slu
               {t.book}
             </BookBtn>
           )}
+          {prices?.single.length ? (
+            <details className="sb-zones">
+              <summary>
+                {t.zonesTitle}
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <div className="sb-groups">
+                {[
+                  { title: t.zones, rows: prices.single },
+                  { title: t.sets, rows: prices.sets },
+                ]
+                  .filter((group) => group.rows.length)
+                  .map((group) => (
+                    <div key={group.title}>
+                      <h3>{group.title}</h3>
+                      <ul className="sb-list">
+                        {group.rows.map((row) => (
+                          <li key={row.label}>
+                            <span>{row.label}</span>
+                            <span className="sb-price">
+                              {row.was ? (
+                                <s>
+                                  <span className="sb-sr">{t.was} </span>
+                                  {row.was}
+                                </s>
+                              ) : null}
+                              <strong>{row.price}</strong>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+              </div>
+            </details>
+          ) : null}
         </div>
       </div>
     </section>

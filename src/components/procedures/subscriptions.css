@@ -104,6 +104,57 @@
   clip-path: inset(50%);
 }
 
+.v2 .sb-zones {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.v2 .sb-zones summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.v2 .sb-zones summary::-webkit-details-marker {
+  display: none;
+}
+
+.v2 .sb-zones summary svg {
+  flex: none;
+  color: var(--rose-ink);
+  transition: transform 0.2s;
+}
+
+.v2 .sb-zones[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.v2 .sb-zones .sb-groups {
+  margin: 8px 0 14px;
+}
+
+.v2 .sb-zones .sb-list li {
+  padding: 9px 0;
+  font-size: 15px;
+}
+
+.v2 .sb-zones .sb-list li:last-child {
+  border-bottom: 0;
+}
+
+.v2 .sb-zones .sb-price strong {
+  min-width: 46px;
+  font-size: 16px;
+}
+
 @media (max-width: 560px) {
   .v2 .sb-list li {
     gap: 12px;

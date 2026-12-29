@@ -513,8 +513,9 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{hero.eyebrow}</p>
-            <h1>{hero.title}</h1>
-            <h2>{hero.subtitle}</h2>
+            <h1>
+              <span>{hero.title}</span> <span className="hero-subtitle">{hero.subtitle}</span>
+            </h1>
             <p className="hero-description">{hero.description}</p>
             <div className="tag-row">
               {procedures.map((procedure) => (
@@ -686,8 +687,9 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                 </button>
               ))}
             </div>
-            <div className="price-list">
-              {activeCategory.items.map((priceItem) => {
+            {content.priceCategories.map((category, categoryIndex) => (
+            <div className="price-list" key={category.ru} hidden={categoryIndex !== activePrice}>
+              {category.items.map((priceItem) => {
                 const [ruName, lvName, price, duration, bookingUrl] = priceItem as [
                   string,
                   string,
@@ -700,7 +702,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                   return (
                     <div
                       className="price-subheading"
-                      id={ruName === "__section__:Комплекты" ? "komplekti" : undefined}
+                      id={categoryIndex === activePrice && ruName === "__section__:Комплекты" ? "komplekti" : undefined}
                       key={`${ruName}-${lvName}`}
                     >
                       {lang === "ru" ? ruName.replace("__section__:", "") : lvName.replace("__section__:", "")}
@@ -708,7 +710,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                   );
                 }
 
-                const was = fullPrice(priceItem, activeCategory, content.priceCategories);
+                const was = fullPrice(priceItem, category, content.priceCategories);
 
                 return (
                 <div className="price-row" key={`${ruName}-${duration}`}>
@@ -736,6 +738,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                 );
               })}
             </div>
+            ))}
           </div>
         </div>
       </section>
