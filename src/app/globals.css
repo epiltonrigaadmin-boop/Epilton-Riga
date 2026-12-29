@@ -233,8 +233,8 @@ input {
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 700ms ease,
-    visibility 700ms ease;
+    opacity 400ms ease,
+    visibility 400ms ease;
 }
 
 .intro-overlay.is-hidden {

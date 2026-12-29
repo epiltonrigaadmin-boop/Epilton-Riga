@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import { RevealObserver } from "@/components/procedures/ProcedureFx";
-import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import { BookBtn, LandingFooter, LandingHeader, links, OtherProcedures } from "@/components/procedures/LandingParts";
 import { ProcedureSchema } from "@/components/procedures/ProcedureSchema";
 import "@/components/procedures/landing.css";
 import { ProcedureSubscriptions } from "@/components/procedures/Subscriptions";
@@ -124,7 +124,7 @@ export default function RfLiftingPageLv() {
               <CalendarCheck size={18} />
               <div>
                 <strong>Pieraksts ir atvērts</strong>
-                <span>Kurzemes prospekts 15b, Rīga</span>
+                <span>Kurzemes prospekts 15b, Imanta, Rīga</span>
               </div>
             </div>
           </figure>
@@ -394,6 +394,8 @@ export default function RfLiftingPageLv() {
           </div>
         </div>
       </section>
+
+      <OtherProcedures slug="rf-lifting" lang="lv" />
 
       <section className="v2-final">
         <div className="v2-wrap v2-final-inner rf-final" data-reveal>

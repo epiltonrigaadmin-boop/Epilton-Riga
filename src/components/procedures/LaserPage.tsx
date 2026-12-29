@@ -1,7 +1,7 @@
 import { CalendarCheck, Check, MessageCircle, ShieldAlert } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { BeforeAfter, RevealObserver } from "./ProcedureFx";
-import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
+import { BookBtn, LandingFooter, LandingHeader, links, OtherProcedures } from "./LandingParts";
 import { ProcedureSchema } from "./ProcedureSchema";
 import "./landing.css";
 import { ProcedureSubscriptions } from "./Subscriptions";
@@ -335,6 +335,8 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
           </div>
         </div>
       </section>
+
+      <OtherProcedures slug={LASER_SLUG} lang={lang} />
 
       <section className="v2-final">
         <div className="v2-wrap v2-final-inner" data-reveal>

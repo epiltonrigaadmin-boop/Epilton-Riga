@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
   path: `procedury/${ALVI_SLUG}`,
-  title: "Аппаратный массаж тела Alvi Prague 3 в 1: вакуум, RF и кавитация | EPIL_TON Rīga",
+  title: "Аппаратный массаж в Риге — Alvi Prague 3 в 1 | EPIL_TON",
   description:
-    "Комплексный аппаратный массаж тела на Alvi Prague PX-7000 в Риге: вакуумный массаж, RF-лифтинг и ультразвуковая кавитация. 60 минут. Kurzemes prospekts 15b.",
+    "Аппаратный массаж тела на Alvi Prague PX-7000 в Риге: вакуумный массаж, RF-лифтинг и ультразвуковая кавитация. Иманта, Kurzemes prospekts 15b.",
   image: "/images/og/alvi-prague-3-v-1.jpg",
 });
 
@@ -151,7 +151,7 @@ const t: AlviCopy = {
     "При сомнениях относительно безопасности процедуры может потребоваться предварительная консультация врача.",
   ],
   finalTitle: "Вакуум, RF-лифтинг и кавитация на Alvi Prague PX-7000",
-  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Rīga",
+  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Иманта, Рига",
 };
 
 export default function Page() {

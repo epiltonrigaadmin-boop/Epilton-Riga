@@ -2,7 +2,7 @@ import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
 import { ProceduresMenu } from "@/components/ProceduresMenu";
 import { bookingHref } from "@/data/booking";
-import { procedureHref } from "@/data/procedures";
+import { procedureHref, procedures } from "@/data/procedures";
 
 export const links = fallbackContent.links;
 
@@ -11,6 +11,7 @@ const ui = {
     book: "Записаться",
     bookProcedure: "Записаться на процедуру",
     allProcedures: "← Все процедуры",
+    otherProcedures: "Другие процедуры",
     home: "/ru",
     services: "/ru#services",
   },
@@ -18,6 +19,7 @@ const ui = {
     book: "Pierakstīties",
     bookProcedure: "Pierakstīties procedūrai",
     allProcedures: "← Visas procedūras",
+    otherProcedures: "Citas procedūras",
     home: "/",
     services: "/#services",
   },
@@ -88,6 +90,28 @@ export function LandingHeader({
         </a>
       </div>
     </header>
+  );
+}
+
+export function OtherProcedures({ lang, slug }: { lang: Lang; slug: string }) {
+  return (
+    <section className="v2-other">
+      <div className="v2-wrap">
+        <h2>{ui[lang].otherProcedures}</h2>
+        <ul>
+          {procedures
+            .filter((procedure) => procedure.slug !== slug)
+            .map((procedure) => (
+              <li key={procedure.slug}>
+                <a href={procedureHref(procedure.slug, lang)}>
+                  {procedure[lang]}
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

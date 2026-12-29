@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: `procedury/${LASER_SLUG}`,
   title: "Lāzerepilācija Rīgā — gluda āda uz ilgu laiku | EPIL_TON Rīga",
   description:
-    "Lāzerepilācija ar diodes lāzeru EPIL_TON Rīga: ātri, komfortabli, bez atjaunošanās perioda. Kurss 8–12 procedūras. Kurzemes prospekts 15b, Rīga.",
+    "Lāzerepilācija ar diodes lāzeru EPIL_TON Rīga: ātri, komfortabli, bez atjaunošanās perioda. Kurss 8–12 procedūras. Kurzemes prospekts 15b, Imanta.",
   image: "/images/og/lazerepilacija.jpg",
 });
 
@@ -111,7 +111,7 @@ const t: LaserCopy = {
   limitsText:
     "Procedūra netiek veikta grūtniecības un zīdīšanas laikā, svaiga iedeguma, iekaisumu un ādas bojājumu gadījumā apstrādes zonā, onkoloģisku slimību gadījumā un lietojot medikamentus, kas paaugstina jutību pret gaismu. Pirms procedūras meistare veic konsultāciju.",
   finalTitle: "Aizmirstiet par skuvekli, kairinājumu un ieaugušiem matiņiem",
-  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Rīga",
+  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Imanta, Rīga",
 };
 
 export default function Page() {

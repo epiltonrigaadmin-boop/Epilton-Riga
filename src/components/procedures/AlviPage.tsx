@@ -1,7 +1,7 @@
 import { CalendarCheck, Check, ChevronDown, Clock, MessageCircle, ShieldAlert } from "lucide-react";
 import type { Lang } from "@/data/fallbackContent";
 import { RevealObserver } from "./ProcedureFx";
-import { BookBtn, LandingFooter, LandingHeader, links } from "./LandingParts";
+import { BookBtn, LandingFooter, LandingHeader, links, OtherProcedures } from "./LandingParts";
 import { ProcedureSchema } from "./ProcedureSchema";
 import "./landing.css";
 import { ProcedureSubscriptions } from "./Subscriptions";
@@ -289,6 +289,8 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
           </div>
         </div>
       </section>
+
+      <OtherProcedures slug={ALVI_SLUG} lang={lang} />
 
       <section className="v2-final">
         <div className="v2-wrap v2-final-inner" data-reveal>

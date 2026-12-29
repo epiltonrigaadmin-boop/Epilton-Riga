@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   lang: "lv",
   path: `procedury/${ALVI_SLUG}`,
-  title: "Alvi Prague aparātmasāža ķermenim 3 vienā: vakuums, RF un kavitācija | EPIL_TON Rīga",
+  title: "Aparātmasāža Rīgā — Alvi Prague 3 vienā | EPIL_TON",
   description:
-    "Kompleksā ķermeņa aparātmasāža ar Alvi Prague PX-7000 Rīgā: vakuuma masāža, RF liftings un ultraskaņas kavitācija. 60 minūtes. Kurzemes prospekts 15b.",
+    "Kompleksā ķermeņa aparātmasāža ar Alvi Prague PX-7000 Rīgā: vakuuma masāža, RF liftings un ultraskaņas kavitācija. Kurzemes prospekts 15b, Imanta.",
   image: "/images/og/alvi-prague-3-v-1.jpg",
 });
 
@@ -151,7 +151,7 @@ const t: AlviCopy = {
     "Ja ir šaubas par procedūras drošību, var būt nepieciešama iepriekšēja ārsta konsultācija.",
   ],
   finalTitle: "Vakuums, RF liftings un kavitācija ar Alvi Prague PX-7000",
-  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Rīga",
+  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Imanta, Rīga",
 };
 
 export default function Page() {

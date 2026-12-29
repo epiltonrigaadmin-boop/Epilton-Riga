@@ -391,23 +391,25 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
   }, [introMounted]);
 
   useEffect(() => {
-    if (!introLoaded) {
+    if (!introMounted) {
       return;
     }
 
+    const drawn = window.innerWidth <= 640 ? 1100 : 1500;
+    const hold = introLoaded ? drawn : 2500;
     const fadeTimer = window.setTimeout(() => {
       setIntroVisible(false);
-    }, 3200);
+    }, hold);
 
     const unmountTimer = window.setTimeout(() => {
       setIntroMounted(false);
-    }, 3900);
+    }, hold + 400);
 
     return () => {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(unmountTimer);
     };
-  }, [introLoaded]);
+  }, [introLoaded, introMounted]);
 
   return (
     <main>
@@ -804,7 +806,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
             <h2>{contacts.subtitle}</h2>
             <div className="contact-list">
               <a href={content.links.maps} target="_blank" rel="noreferrer">
-                <MapPin /> {content.contacts.address}
+                <MapPin /> {content.contacts.address} ({lang === "ru" ? "район Иманта" : "Imanta"})
               </a>
               <a href={content.links.whatsapp} target="_blank" rel="noreferrer">
                 <Phone /> {contacts.phoneLabel}: {content.contacts.phone}

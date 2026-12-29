@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
   path: `procedury/${VELA_SLUG}`,
-  title: "VelaShape V-NINE в Риге: массаж тела с вакуумом, RF и инфракрасным излучением | EPIL_TON Rīga",
+  title: "VelaShape V-NINE в Риге — аппаратный массаж тела | EPIL_TON",
   description:
-    "Аппаратный массаж тела VelaShape V-NINE: вакуум, ролики, RF и инфракрасное излучение. Работа с целлюлитом, упругостью кожи и контурами тела. Kurzemes prospekts 15b, Rīga.",
+    "Аппаратный массаж тела VelaShape V-NINE: вакуум, ролики, RF и инфракрасное излучение. Работа с целлюлитом и упругостью кожи. Иманта, Kurzemes prospekts 15b.",
   image: "/images/og/velashape-v-nine.jpg",
 });
 
@@ -92,7 +92,7 @@ const t: VelaCopy = {
     "Дополнительные ограничения могут быть связаны с хроническими заболеваниями и индивидуальными особенностями здоровья. Перед процедурой специалист уточняет анамнез и оценивает возможность проведения аппаратного массажа.",
   ],
   finalTitle: "Аппаратный массаж тела VelaShape V‑NINE",
-  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Rīga",
+  finalText: "EPIL_TON Rīga · Kurzemes prospekts 15b, Иманта, Рига",
 };
 
 export default function Page() {

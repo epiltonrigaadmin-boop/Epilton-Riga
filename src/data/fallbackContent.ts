@@ -24,12 +24,12 @@ export const fallbackContent = {
     ru: {
       title: "EPIL_TON — лазерная эпиляция, RF-лифтинг и массаж в Риге",
       description:
-        "Студия EPIL_TON предлагает лазерную эпиляцию, RF-лифтинг, массаж и Vela Shape по адресу Kurzemes prospekts 15b, Riga.",
+        "Студия EPIL_TON предлагает лазерную эпиляцию, RF-лифтинг, массаж и Vela Shape в Риге, район Иманта: Kurzemes prospekts 15b.",
     },
     lv: {
       title: "EPIL_TON — lāzerepilācija, RF liftings un masāža Rīgā",
       description:
-        "EPIL_TON studija piedāvā lāzerepilāciju, RF liftingu, masāžu un Vela Shape adresē Kurzemes prospekts 15b, Riga.",
+        "EPIL_TON studija piedāvā lāzerepilāciju, RF liftingu, masāžu un Vela Shape Rīgā, Imantā: Kurzemes prospekts 15b.",
     },
   },
   hero: {

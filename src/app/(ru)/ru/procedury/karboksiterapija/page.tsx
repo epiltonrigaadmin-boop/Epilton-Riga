@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Check, MessageCircle } from "lucide-react";
 import { BeforeAfter, RevealObserver } from "@/components/procedures/ProcedureFx";
-import { BookBtn, LandingFooter, LandingHeader, links } from "@/components/procedures/LandingParts";
+import { BookBtn, LandingFooter, LandingHeader, links, OtherProcedures } from "@/components/procedures/LandingParts";
 import { ProcedureSchema } from "@/components/procedures/ProcedureSchema";
 import "@/components/procedures/landing.css";
 import { ProcedureSubscriptions } from "@/components/procedures/Subscriptions";
@@ -12,9 +12,9 @@ import { optimizedPhoto, Photo } from "@/components/procedures/Photo";
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
   path: "procedury/karboksiterapija",
-  title: "Карбокситерапия — свежесть и сияние кожи | EPIL_TON Riga",
+  title: "Карбокситерапия лица в Риге — без инъекций | EPIL_TON",
   description:
-    "Неинвазивная карбокситерапия для лица, шеи и декольте в Риге. Процедура проводится без инъекций. Kurzemes prospekts 15b.",
+    "Неинвазивная карбокситерапия для лица, шеи и декольте в Риге. Процедура проводится без инъекций. Иманта, Kurzemes prospekts 15b.",
   image: "/images/og/karboksiterapija.jpg",
 });
 
@@ -294,11 +294,13 @@ export default function KarboksiterapijaPage() {
         </div>
       </section>
 
+      <OtherProcedures slug="karboksiterapija" lang="ru" />
+
       <section className="v2-final">
         <div className="v2-wrap v2-final-inner" data-reveal>
           <div>
             <h2>Подарите своей коже свежесть, сияние и профессиональный уход</h2>
-            <p>EPIL_TON Riga · Kurzemes prospekts 15b, Rīga</p>
+            <p>EPIL_TON Riga · Kurzemes prospekts 15b, Иманта, Рига</p>
           </div>
           <BookBtn slug="karboksiterapija" lang="ru" variant="light">Записаться на процедуру</BookBtn>
         </div>
