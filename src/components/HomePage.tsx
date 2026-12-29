@@ -519,6 +519,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
               {procedures.map((procedure) => (
                 <span key={procedure.slug}>{procedure[lang]}</span>
               ))}
+              <span>{lang === "ru" ? "Классический массаж" : "Klasiskā masāža"}</span>
             </div>
             <div className="hero-meta">
               <span>
