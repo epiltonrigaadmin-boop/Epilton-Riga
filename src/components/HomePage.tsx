@@ -474,11 +474,7 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                 lang={code}
                 aria-current={lang === code ? "page" : undefined}
                 onClick={(event) => {
-                  if (lang === code) {
-                    event.preventDefault();
-                    return;
-                  }
-                  event.currentTarget.href = (code === "ru" ? "/ru" : "/") + window.location.hash;
+                  if (lang === code) event.preventDefault();
                 }}
               >
                 {code.toUpperCase()}
