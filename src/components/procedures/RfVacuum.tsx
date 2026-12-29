@@ -77,7 +77,7 @@ export function RfVacuum({ lang }: { lang: Lang }) {
         <h2>{t.title}</h2>
         <p className="v2-muted">{t.lead}</p>
         <p className="v2-muted">{t.text}</p>
-        <BookBtn slug="rf-vakuums" lang={lang} variant="outline">
+        <BookBtn slug="rf-vakuums" lang={lang}>
           {t.book}
         </BookBtn>
       </div>
