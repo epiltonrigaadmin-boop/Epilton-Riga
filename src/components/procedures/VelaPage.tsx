@@ -7,6 +7,7 @@ import "./landing.css";
 import { ProcedureSubscriptions } from "./Subscriptions";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
+import { optimizedPhoto, Photo } from "./Photo";
 
 export const VELA_SLUG = "velashape-v-nine";
 
@@ -88,7 +89,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
             </dl>
           </div>
           <figure className="v2-hero2-media vs-hero-media">
-            <img src={velaMedia.hero} alt={t.heroAlt} fetchPriority="high" width={900} height={1125} />
+            <Photo src={velaMedia.hero} alt={t.heroAlt} width={900} height={1125} priority />
             <div className="v2-hero-tag">
               <CalendarCheck size={18} />
               <div>
@@ -124,7 +125,7 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
           <div className="vs-gallery">
             {velaMedia.gallery.map((file, i) => (
               <figure key={file} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-                <img src={`${IMG}/${file}`} alt={t.galleryAlt[i] ?? t.heroAlt} loading="lazy" width={700} height={875} />
+                <Photo src={`${IMG}/${file}`} alt={t.galleryAlt[i] ?? t.heroAlt} width={700} height={875} sizes="(max-width: 720px) 70vw, 380px" />
               </figure>
             ))}
           </div>
@@ -183,12 +184,12 @@ export function VelaPage({ lang, t }: { lang: Lang; t: VelaCopy }) {
           <figure className="v2-video" data-reveal>
             <video
               src={`${IMG}/${velaMedia.video}.mp4`}
-              poster={`${IMG}/${velaMedia.video}-poster.jpg`}
-              autoPlay
+              poster={optimizedPhoto(`${IMG}/${velaMedia.video}-poster.jpg`, 640)}
+              data-autoplay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label={t.videoAlt}
             />
           </figure>

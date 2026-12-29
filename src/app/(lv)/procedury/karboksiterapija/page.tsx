@@ -7,6 +7,7 @@ import { ProcedureSchema } from "@/components/procedures/ProcedureSchema";
 import "@/components/procedures/landing.css";
 import { ProcedureSubscriptions } from "@/components/procedures/Subscriptions";
 import { ProcedureReviews } from "@/components/procedures/Reviews";
+import { optimizedPhoto, Photo } from "@/components/procedures/Photo";
 
 export const metadata: Metadata = pageMetadata({
   lang: "lv",
@@ -118,7 +119,7 @@ export default function KarboksiterapijaPageLv() {
           </dl>
         </div>
         <figure className="v2-hero2-media">
-          <img src={HERO_IMG} alt="Karboksiterapijas aparāts EPIL_TON Riga" />
+          <Photo src={HERO_IMG} alt="Karboksiterapijas aparāts EPIL_TON Riga" priority />
           <div className="v2-hero-tag">
             <CalendarCheck size={18} />
             <div>
@@ -161,12 +162,12 @@ export default function KarboksiterapijaPageLv() {
           <figure className="v2-video" data-reveal>
             <video
               src={`${IMG}/process.mp4`}
-              poster={`${IMG}/process-poster.jpg`}
-              autoPlay
+              poster={optimizedPhoto(`${IMG}/process-poster.jpg`, 640)}
+              data-autoplay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label="Karboksiterapijas procedūras video"
             />
           </figure>
@@ -218,10 +219,10 @@ export default function KarboksiterapijaPageLv() {
           <div className="v2-steps-layout">
             <div className="v2-steps-media" data-reveal>
               <figure className="v2-steps-photo main">
-                <img src={`${IMG}/process-cheek.jpg`} alt="Karboksiterapijas veikšana" loading="lazy" />
+                <Photo src={`${IMG}/process-cheek.jpg`} alt="Karboksiterapijas veikšana" />
               </figure>
               <figure className="v2-steps-photo inset">
-                <img src={`${IMG}/process-forehead.jpg`} alt="Karboksiterapijas veikšana" loading="lazy" />
+                <Photo src={`${IMG}/process-forehead.jpg`} alt="Karboksiterapijas veikšana" />
               </figure>
             </div>
             <ol className="v2-steps v2-steps-v">

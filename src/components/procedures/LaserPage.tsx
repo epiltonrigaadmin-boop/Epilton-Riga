@@ -7,6 +7,7 @@ import "./landing.css";
 import { ProcedureSubscriptions } from "./Subscriptions";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
+import { optimizedPhoto, Photo } from "./Photo";
 
 export const LASER_SLUG = "lazerepilacija";
 const IMG = `/procedury/${LASER_SLUG}`;
@@ -29,12 +30,12 @@ function LoopVideo({ name, label, className }: { name: string; label: string; cl
     <figure className={className ? `v2-video ${className}` : "v2-video"} data-reveal>
       <video
         src={`${IMG}/${name}.mp4`}
-        poster={`${IMG}/${name}-poster.jpg`}
-        autoPlay
+        poster={optimizedPhoto(`${IMG}/${name}-poster.jpg`, 640)}
+        data-autoplay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={label}
       />
     </figure>
@@ -129,7 +130,7 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             </dl>
           </div>
           <figure className="v2-hero2-media">
-            <img src={laserMedia.hero} alt={t.heroAlt} />
+            <Photo src={laserMedia.hero} alt={t.heroAlt} priority />
             <div className="v2-hero-tag">
               <CalendarCheck size={18} />
               <div>
@@ -149,7 +150,7 @@ export function LaserPage({ lang, t }: { lang: Lang; t: LaserCopy }) {
             <LoopVideo name={laserMedia.processVideo} label={t.processAlt} />
           ) : laserMedia.process ? (
             <figure className="rf-device-photo" data-reveal>
-              <img src={laserMedia.process} alt={t.processAlt} loading="lazy" />
+              <Photo src={laserMedia.process} alt={t.processAlt} />
             </figure>
           ) : (
             <div data-reveal>

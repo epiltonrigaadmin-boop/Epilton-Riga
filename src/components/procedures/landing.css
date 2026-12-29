@@ -2,6 +2,7 @@
 .v2 {
   --plum: #634654;
   --plum-2: #71525f;
+  --plum-deep: #4a2f3c;
   --rose: #d6a3b6;
   --rose-2: #b9788f;
   --rose-ink: #8f5268;
@@ -237,7 +238,7 @@
   padding: 10px 20px;
   border-radius: 10px;
   background: var(--rose);
-  color: var(--plum);
+  color: var(--plum-deep);
   font-size: 14px;
   font-weight: 700;
 }
@@ -1092,7 +1093,7 @@
   .v2-sticky .v2-sticky-main {
     flex: 1;
     background: var(--rose);
-    color: var(--plum);
+    color: var(--plum-deep);
     font-weight: 800;
   }
 }
@@ -1521,7 +1522,7 @@
 .v2-lang a {
   padding: 5px 9px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;

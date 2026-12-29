@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Photo } from "./Photo";
 
 export function RevealObserver() {
   useEffect(() => {
@@ -21,6 +22,26 @@ export function RevealObserver() {
       { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
     );
     items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]"));
+    if (!("IntersectionObserver" in window)) {
+      videos.forEach((video) => video.play().catch(() => {}));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        });
+      },
+      { rootMargin: "200px 0px" },
+    );
+    videos.forEach((video) => io.observe(video));
     return () => io.disconnect();
   }, []);
 
@@ -59,10 +80,10 @@ export function BeforeAfter({
       }}
     >
       <div className="cx-ba-layer cx-ba-after">
-        {after ? <img src={after} alt={labels[1]} /> : <span>Фото «после»</span>}
+        {after ? <Photo src={after} alt={labels[1]} /> : <span>Фото «после»</span>}
       </div>
       <div className="cx-ba-layer cx-ba-before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        {before ? <img src={before} alt={labels[0]} /> : <span>Фото «до»</span>}
+        {before ? <Photo src={before} alt={labels[0]} /> : <span>Фото «до»</span>}
       </div>
       <em className="cx-ba-tag left">{labels[0]}</em>
       <em className="cx-ba-tag right">{labels[1]}</em>

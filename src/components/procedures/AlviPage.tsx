@@ -7,6 +7,7 @@ import "./landing.css";
 import { ProcedureSubscriptions } from "./Subscriptions";
 import "./rf.css";
 import { ProcedureReviews } from "./Reviews";
+import { optimizedPhoto, Photo } from "./Photo";
 
 export const ALVI_SLUG = "alvi-prague-3-v-1";
 
@@ -103,7 +104,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
             </dl>
           </div>
           <figure className="v2-hero2-media">
-            <img src={alviMedia.hero} alt={t.heroAlt} fetchPriority="high" width={900} height={1125} />
+            <Photo src={alviMedia.hero} alt={t.heroAlt} width={900} height={1125} priority />
             <div className="v2-hero-tag">
               <CalendarCheck size={18} />
               <div>
@@ -142,7 +143,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
           <div className="vs-gallery am-gallery">
             {alviMedia.gallery.map((file, i) => (
               <figure key={file} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-                <img src={`${IMG}/${file}`} alt={t.galleryAlt[i] ?? t.heroAlt} loading="lazy" width={700} height={875} />
+                <Photo src={`${IMG}/${file}`} alt={t.galleryAlt[i] ?? t.heroAlt} width={700} height={875} sizes="(max-width: 720px) 70vw, 380px" />
               </figure>
             ))}
           </div>
@@ -160,7 +161,7 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
               </p>
             ))}
             <figure className="am-cream-photo">
-              <img src={alviMedia.cream} alt={t.creamAlt} loading="lazy" width={700} height={875} />
+              <Photo src={alviMedia.cream} alt={t.creamAlt} width={700} height={875} />
             </figure>
           </div>
           <div data-reveal>
@@ -214,12 +215,12 @@ export function AlviPage({ lang, t }: { lang: Lang; t: AlviCopy }) {
             <figure className="v2-video am-steps-video">
               <video
                 src={`${IMG}/${alviMedia.video}.mp4`}
-                poster={`${IMG}/${alviMedia.video}-poster.jpg`}
-                autoPlay
+                poster={optimizedPhoto(`${IMG}/${alviMedia.video}-poster.jpg`, 640)}
+                data-autoplay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-label={t.videoAlt}
               />
             </figure>

@@ -9,6 +9,7 @@ import { ProcedureSubscriptions } from "@/components/procedures/Subscriptions";
 import "@/components/procedures/rf.css";
 import { ProcedureReviews } from "@/components/procedures/Reviews";
 import { RfVacuum } from "@/components/procedures/RfVacuum";
+import { optimizedPhoto, Photo } from "@/components/procedures/Photo";
 
 export const metadata: Metadata = pageMetadata({
   lang: "ru",
@@ -118,7 +119,7 @@ export default function RfLiftingPage() {
             </dl>
           </div>
           <figure className="v2-hero2-media">
-            <img src={HERO_IMG} alt="RF-лифтинг в EPIL_TON Rīga" fetchPriority="high" width={900} height={1125} />
+            <Photo src={HERO_IMG} alt="RF-лифтинг в EPIL_TON Rīga" width={900} height={1125} priority />
             <div className="v2-hero-tag">
               <CalendarCheck size={18} />
               <div>
@@ -185,7 +186,7 @@ export default function RfLiftingPage() {
             <p className="v2-label light">Технология</p>
             <h2>Как радиочастотная энергия воздействует на кожу?</h2>
             <figure className="rf-tech-photo">
-              <img src={`${IMG}/forehead.jpg`} alt="RF-лифтинг зоны лба" loading="lazy" width={700} height={875} />
+              <Photo src={`${IMG}/forehead.jpg`} alt="RF-лифтинг зоны лба" width={700} height={875} />
             </figure>
           </div>
           <div className="rf-dark-text" data-reveal>
@@ -224,7 +225,7 @@ export default function RfLiftingPage() {
           <ol className="rf-zones">
             {zones.map(([name, text], i) => (
               <li key={name} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
-                <img className="rf-zone-photo" src={ZONE_IMG[i]} alt={`RF-лифтинг: ${name}`} loading="lazy" width={700} height={700} />
+                <Photo className="rf-zone-photo" src={ZONE_IMG[i]} alt={`RF-лифтинг: ${name}`} width={700} height={700} sizes="(max-width: 720px) 70vw, 380px" />
                 <span>0{i + 1}</span>
                 <h3>{name}</h3>
                 <p>{text}</p>
@@ -249,7 +250,7 @@ export default function RfLiftingPage() {
       <section className="v2-sec v2-soft">
         <div className="v2-wrap rf-device">
           <figure className="rf-device-photo" data-reveal>
-            <img src={DEVICE_IMG} alt="Аппарат Alvi Prague PX-7000 в EPIL_TON Rīga" />
+            <Photo src={DEVICE_IMG} alt="Аппарат Alvi Prague PX-7000 в EPIL_TON Rīga" />
           </figure>
           <div data-reveal>
             <p className="v2-label">Оборудование</p>
@@ -284,12 +285,12 @@ export default function RfLiftingPage() {
             <figure className="v2-video rf-steps-video">
               <video
                 src={`${IMG}/process.mp4`}
-                poster={`${IMG}/process-poster.jpg`}
-                autoPlay
+                poster={optimizedPhoto(`${IMG}/process-poster.jpg`, 640)}
+                data-autoplay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-label="Видео процедуры RF-лифтинга"
               />
             </figure>
