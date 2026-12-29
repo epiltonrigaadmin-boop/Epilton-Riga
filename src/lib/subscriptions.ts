@@ -1,5 +1,6 @@
 import type { Lang } from "@/data/fallbackContent";
 import { subscriptionHref, subscriptionMinutes } from "@/data/booking";
+import { euros, isSubscription } from "@/lib/fullPrice";
 import { loadGoogleSheetsContent } from "@/lib/googleSheets";
 
 export type SubscriptionRow = { label: string; price: string; was?: string; href?: string };
@@ -14,11 +15,6 @@ const categories: Record<string, string> = {
   lazerepilacija: "лазерная эпиляция",
 };
 
-const euros = (price: string) => {
-  const match = price.trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:EUR|€)$/i);
-  return match ? Number(match[1].replace(",", ".")) : null;
-};
-
 const stripBrackets = (value: string) => value.replace(/\s*\([^)]*\)\s*$/, "").trim();
 
 export async function loadSubscriptions(slug: string, lang: Lang): Promise<Subscriptions | null> {
@@ -27,7 +23,6 @@ export async function loadSubscriptions(slug: string, lang: Lang): Promise<Subsc
   if (!category) return null;
 
   const items = category.items.map(([ru, lv, price, duration]) => ({ ru, lv, price, duration }));
-  const isSubscription = (ru: string) => /^абонемент:/i.test(ru.trim());
 
   const discounts = items.filter((item) => /^[−-]\d+\s*%$/.test(item.price.trim()));
   if (discounts.length) {

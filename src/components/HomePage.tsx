@@ -18,6 +18,7 @@ import {
 import { fallbackContent, type Lang } from "@/data/fallbackContent";
 import { ProceduresMenu, ProceduresMobileList } from "@/components/ProceduresMenu";
 import { procedureHref, procedures, serviceProcedures } from "@/data/procedures";
+import { fullPrice } from "@/lib/fullPrice";
 import { combineSetCategories, loadGoogleSheetsContent, type SiteContent } from "@/lib/googleSheets";
 import type { CSSProperties, MouseEvent } from "react";
 
@@ -668,6 +669,8 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                   );
                 }
 
+                const was = fullPrice(priceItem, activeCategory, content.priceCategories);
+
                 return (
                 <div className="price-row" key={`${ruName}-${duration}`}>
                   <div>
@@ -678,7 +681,15 @@ export default function HomePage({ lang, initialContent: serverContent }: { lang
                       </span>
                     ) : null}
                   </div>
-                  <strong>{price}</strong>
+                  <div className="price-value">
+                    {was ? (
+                      <s>
+                        <em>{lang === "ru" ? "вместо" : "nevis"} </em>
+                        {was}
+                      </s>
+                    ) : null}
+                    <strong>{price}</strong>
+                  </div>
                   <a className="button tiny" href={bookingUrl || content.links.booking} target="_blank" rel="noreferrer">
                     {labels.book}
                   </a>
